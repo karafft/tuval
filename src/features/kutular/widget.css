@@ -36,17 +36,18 @@
   flex: none;
   padding: 4px 4px 4px 16px;
   background: var(--accent);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 .kutu-onay p { flex: 1; font-weight: 700; white-space: nowrap; }
 .kutu-onay .button { padding: 0 8px; }
+.kutu-onay .button-primary { padding: 0 14px; }
 .kutu-onay .button-primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .kutu-onay :focus-visible { outline-offset: -4px; outline-color: var(--accent); }
 .kutu-onay .button:not(.button-primary):focus-visible { outline-color: var(--ink); }
 
 /* Dar kutuda soru kendi satırına geçer, düğmeler alt satırı paylaşır. */
 .kutu { container: card / inline-size; }
-@container card (max-width: 279px) {
+@container card (max-width: 287px) {
   .kutu-onay { padding-left: 4px; }
   .kutu-onay p { flex-basis: 100%; padding: 4px 4px 0 12px; }
   .kutu-onay .button { flex: 1; }

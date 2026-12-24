@@ -1,7 +1,7 @@
 .weather { display: flex; justify-content: space-between; align-items: safe flex-end; gap: 16px; height: 100%; }
 .weather-now { display: flex; flex-direction: column; justify-content: safe flex-end; gap: 6px; min-width: 0; height: 100%; }
 .weather-degrees, .weather-days { font-variant-numeric: tabular-nums; }
-.weather-degrees { font-size: clamp(2rem, min(26cqw, 60cqh), 7rem); font-weight: 800; line-height: 0.85; letter-spacing: -0.055em; }
+.weather-degrees { font-size: var(--number); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
 .weather-label { display: grid; grid-template-columns: auto 1fr; column-gap: 6px; align-items: center; font-size: 0.875rem; line-height: 1.3; }
 .weather-label span { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.8125rem; }
 .weather-days { display: flex; gap: 14px; }
@@ -9,7 +9,7 @@
 .weather-days svg { font-size: 1.25rem; }
 .weather-days li span { color: var(--ink-soft); }
 .weather-skeleton { display: flex; flex-direction: column; justify-content: safe flex-end; gap: 8px; height: 100%; }
-.weather-skeleton .skeleton:nth-of-type(2) { width: 45%; height: 48px; }
+.weather-skeleton .skeleton:nth-of-type(2) { width: 45%; height: 40px; }
 .weather-skeleton .skeleton:nth-of-type(3) { width: 70%; height: 14px; }
 @container (max-width: 300px) {
   .weather-days { display: none; }

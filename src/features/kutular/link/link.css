@@ -12,7 +12,7 @@
 .link:focus-visible { outline-offset: -4px; }
 .link > span:first-child { display: grid; min-width: 0; }
 .link b, .link small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.link b { font-size: clamp(1.125rem, 10cqw, 2.25rem); letter-spacing: -0.03em; line-height: 1.2; }
+.link b { font-size: 1.125rem; letter-spacing: -0.01em; line-height: 1.2; }
 .link small { color: var(--ink-soft); }
-.link svg { flex: none; font-size: clamp(1.5rem, 10cqw, 2.5rem); }
-.link:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.link svg { flex: none; font-size: 1.25rem; }
+.link:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }

@@ -76,7 +76,7 @@ Izgara 12 sütun. w 2–12, h 1–8, x 0–(12-w), y ≥ 0. `DEFAULT_SIZE: Recor
 - Her kutu kendi error boundary'sinde. Başka sekmedeki değişiklik `storage` olayıyla yansır.
 
 ## Görsel yön
-- Tek yazı tipi: Schibsted Grotesk Variable (yerel, latin + latin-ext). Sayılar tabular-nums; geri sayım, saat, derece büyük ve sıkı.
+- Tek yazı tipi: Schibsted Grotesk Variable (yerel, latin + latin-ext). Sayılar tabular-nums; geri sayım, saat, derece aynı ölçekte (en çok 52px).
 - Renkler: zemin `#E4E8EA`, yüzey `#FAFBFB`, mürekkep `#14181A`, ikincil metin `#525C61`, çizgi `rgba(20,24,26,.16)`, vurgu `#F5C400` (üstünde her zaman mürekkep metin), hata `#A3211B`. Başka renk yok.
 - Vurgunun anlamı var: sarı = henüz kalıcı değil / onay bekliyor ve birincil eylem. Sabitlenen kutu nötrleşir.
 - Köşeler yuvarlak (kutu 24px, alan 14px, düğme tam yuvarlak), gölge yok (yalnızca sürüklenirken bir tane), degrade/parlama/cam yok, emoji yok. İkon: Phosphor regular.

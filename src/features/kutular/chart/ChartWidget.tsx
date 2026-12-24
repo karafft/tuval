@@ -6,7 +6,7 @@ import './chart.css';
 const VALUE_SPACE = 20;
 const LABEL_SPACE = 20;
 const MIN_LABEL_WIDTH = 34;
-const MAX_BAR_WIDTH = 72;
+const MAX_BAR_WIDTH = 44;
 /** Bundan alçak çizimde yazılara yer yoktur; yalnızca şekil çizilir. Değerler gizli listede okunur. */
 const MIN_TEXT_PLOT_HEIGHT = 60;
 const BARE_PADDING = 4;
