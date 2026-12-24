@@ -79,7 +79,7 @@ Izgara 12 sütun. w 2–12, h 1–8, x 0–(12-w), y ≥ 0. `DEFAULT_SIZE: Recor
 - Tek yazı tipi: Schibsted Grotesk Variable (yerel, latin + latin-ext). Sayılar tabular-nums; geri sayım, saat, derece büyük ve sıkı.
 - Renkler: zemin `#E4E8EA`, yüzey `#FAFBFB`, mürekkep `#14181A`, ikincil metin `#525C61`, çizgi `rgba(20,24,26,.16)`, vurgu `#F5C400` (üstünde her zaman mürekkep metin), hata `#A3211B`. Başka renk yok.
 - Vurgunun anlamı var: sarı = henüz kalıcı değil / onay bekliyor ve birincil eylem. Sabitlenen kutu nötrleşir.
-- Köşeler 2px, gölge yok (yalnızca sürüklenirken bir tane), degrade/parlama/cam yok, emoji yok. İkon: Phosphor regular.
+- Köşeler yuvarlak (kutu 24px, alan 14px, düğme tam yuvarlak), gölge yok (yalnızca sürüklenirken bir tane), degrade/parlama/cam yok, emoji yok. İkon: Phosphor regular.
 - Kutular aynı kart şablonu değil: başlık küçük ve sessiz, içerik türüne göre baskın. Menü hover/focus'ta belirir, dokunmatikte hep görünür.
 - Hareket yalnızca transform/opacity, 160–220ms; `prefers-reduced-motion` saygı görür. Dokunma hedefi en az 44px. Odak halkası 2px mürekkep.
 
@@ -129,3 +129,4 @@ Davranış:
 - Bağlantı kutusunun gövdesinin tamamı tıklanabilir. Uzun todo listesi: 8 maddeden fazlası `button "Tümünü göster"` ile açılır, işaretlenen madde kaybolmaz.
 - Kaldırılan her şeyin CSS'i, prop'u ve yardımcı kodu da silinir.
 - 720px altında Sola/Sağa taşı menüde gösterilmez; alan hataları role=alert taşır; elle yazılan tarih Enter ya da odak ayrılınca kaydedilir.
+- Yapıştırılan anahtar hemen kaydedilir; yazılmış anahtar pencere kapatılırken de kaydedilir.

@@ -7,11 +7,11 @@
 .canvas .react-grid-item.resizing,
 .canvas .react-grid-item.react-draggable-dragging { transition: none; }
 .canvas .react-draggable-dragging .kutu { box-shadow: 0 12px 24px rgba(20, 24, 26, 0.16); }
-.canvas .react-grid-item.react-grid-placeholder { background: var(--line); border-radius: var(--radius); opacity: 1; }
+.canvas .react-grid-item.react-grid-placeholder { background: var(--line); border-radius: var(--radius-card); opacity: 1; }
 .canvas .kutu-tutamak { cursor: grab; user-select: none; touch-action: none; }
 .canvas .react-draggable-dragging .kutu-tutamak { cursor: grabbing; }
 .canvas .react-grid-item > .react-resizable-handle { width: 24px; height: 24px; z-index: 2; background: none; }
-.canvas .react-grid-item > .react-resizable-handle::after { right: 5px; bottom: 5px; width: 8px; height: 8px; border-color: var(--ink); }
+.canvas .react-grid-item > .react-resizable-handle::after { right: 10px; bottom: 10px; border-bottom-right-radius: 4px; width: 8px; height: 8px; border-color: var(--ink); }
 @media (hover: none) {
   .canvas .react-grid-item > .react-resizable-handle { opacity: 1; width: var(--touch); height: var(--touch); }
   /* Tutamağın köşesi gövde denetimlerine binmesin; alttan değil yandan boşluk, tek satırlık kutu ezilmesin. */
@@ -27,7 +27,7 @@
 .stack-item { height: calc(var(--rows) * 96px + (var(--rows) - 1) * 16px); }
 .stack .kutu-tutamak { cursor: auto; touch-action: auto; }
 
-.pending { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; height: 100%; padding: 12px 16px; border-radius: var(--radius); background: var(--surface); }
+.pending { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; height: 100%; padding: 12px 16px; border-radius: var(--radius-card); background: var(--surface); }
 .pending p { font-weight: 600; font-size: 0.875rem; }
 .pending .skeleton { width: 70%; height: 16px; }
 .pending .skeleton + .skeleton { width: 45%; }

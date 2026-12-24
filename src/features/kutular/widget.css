@@ -6,7 +6,7 @@
   overflow: hidden;
   padding: 2px;
   background: var(--surface);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
 }
 /* Kenarlık iç boşluğun yerini alır; onaylanınca içerik kaymaz. */
 .kutu[data-preview] { padding: 0; border: 2px solid var(--accent); }
@@ -34,7 +34,7 @@
   justify-content: flex-end;
   gap: 4px;
   flex: none;
-  padding: 4px 4px 4px 12px;
+  padding: 4px 4px 4px 16px;
   background: var(--accent);
   font-size: 0.875rem;
 }
@@ -48,7 +48,7 @@
 .kutu { container: card / inline-size; }
 @container card (max-width: 279px) {
   .kutu-onay { padding-left: 4px; }
-  .kutu-onay p { flex-basis: 100%; padding: 4px 4px 0; }
+  .kutu-onay p { flex-basis: 100%; padding: 4px 4px 0 12px; }
   .kutu-onay .button { flex: 1; }
 }
 
@@ -60,8 +60,8 @@
 .skeleton { display: block; border-radius: var(--radius); background: var(--line); animation: pulse 1.2s ease-in-out infinite alternate; }
 @keyframes pulse { to { opacity: 0.4; } }
 
-.progress { flex: none; height: 6px; margin-top: 4px; overflow: hidden; background: var(--line); }
-.progress span { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform var(--motion); }
+.progress { border-radius: var(--radius-full); flex: none; height: 6px; margin-top: 4px; overflow: hidden; background: var(--line); }
+.progress span { display: block; border-radius: var(--radius-full); height: 100%; background: var(--ink); transform-origin: left; transition: transform var(--motion); }
 
 @media (hover: hover) {
   .kutu-tutamak .button { opacity: 0; }

@@ -59,6 +59,27 @@ export function AiSettings({ userId }: { userId: string }) {
     field.current?.focus();
   }
 
+  function isKey(value: string) {
+    // Anahtar HTTP başlığında gider; başlığa yazılamayan karakter isteği baştan düşürür.
+    return /^[\x21-\x7e]+$/.test(value);
+  }
+
+  function store(value: string): boolean {
+    if (!setApiKey(userId, value)) {
+      reject('Anahtar kaydedilemedi.');
+      return false;
+    }
+    setHasKey(true);
+    return true;
+  }
+
+  /** Yazılmış anahtar pencere kapanırken sessizce kaybolmaz. */
+  function dismiss() {
+    const key = draft.trim();
+    if (isKey(key) && !store(key)) return;
+    close();
+  }
+
   function close() {
     setOpen(false);
     setDraft('');
@@ -68,11 +89,8 @@ export function AiSettings({ userId }: { userId: string }) {
   function save(event: FormEvent) {
     event.preventDefault();
     const key = draft.trim();
-    // Anahtar HTTP başlığında gider; başlığa yazılamayan karakter isteği baştan düşürür.
-    if (!/^[\x21-\x7e]+$/.test(key)) return reject('Anahtar boş olamaz; boşluk ve Türkçe karakter içeremez.');
-    if (!setApiKey(userId, key)) return reject('Anahtar kaydedilemedi.');
-    setHasKey(true);
-    close();
+    if (!isKey(key)) return reject('Anahtar boş olamaz; boşluk ve Türkçe karakter içeremez.');
+    if (store(key)) close();
   }
 
   function remove() {
@@ -88,7 +106,7 @@ export function AiSettings({ userId }: { userId: string }) {
         {hasKey ? 'Yapay zekâ açık' : 'Yapay zekâ kapalı'}
       </button>
       {open && (
-        <Dialog title="Yapay zekâ" onClose={close}>
+        <Dialog title="Yapay zekâ" onClose={dismiss}>
           <form onSubmit={save} noValidate>
             <div className="field">
               <label htmlFor="api-key">Gemini API anahtarı</label>
@@ -102,7 +120,13 @@ export function AiSettings({ userId }: { userId: string }) {
                   value={draft}
                   aria-invalid={error ? true : undefined}
                   aria-describedby={error ? 'api-key-error' : undefined}
-                  onChange={(event) => setDraft(event.target.value)}
+                  onPaste={(event) => {
+                  const key = event.clipboardData.getData('text').trim();
+                  if (!isKey(key)) return;
+                  event.preventDefault();
+                  if (store(key)) close();
+                }}
+                onChange={(event) => setDraft(event.target.value)}
                 />
                 <KeyTooltip />
               </div>
@@ -118,7 +142,7 @@ export function AiSettings({ userId }: { userId: string }) {
               </a>
             )}
             <div className="dialog-actions">
-              <button type="button" className="button button-quiet" onClick={close}>
+              <button type="button" className="button button-quiet" onClick={dismiss}>
                 Kapat
               </button>
               {hasKey && (

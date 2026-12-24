@@ -17,7 +17,7 @@ Boş bir sayfa. Ne istediğini yazarsın, yapay zekâ bunu bir kutuya çevirir, 
 **Anahtarsız da çalışır.** Üst şeritteki düğme durumu gösterir:
 
 - **Yapay zekâ kapalı:** Varsayılan. Yerel kurallar çalışır: Türkçe kalıpları tanıyan deterministik katman. Yapay zekâ değildir, serbest cümlelerde sınırlıdır.
-- **Yapay zekâ açık:** Gemini 3.5 Flash-Lite çalışır. Düğmeye basıp [ücretsiz bir Gemini anahtarı](https://aistudio.google.com/apikey) girince devreye girer. Anahtar yalnızca o tarayıcının localStorage'ında durur ve yalnızca Google'a gönderilir.
+- **Yapay zekâ açık:** Gemini 3.5 Flash-Lite çalışır. Düğmeye basıp [ücretsiz bir Gemini anahtarı](https://aistudio.google.com/apikey) yapıştırınca devreye girer. Anahtar yalnızca o tarayıcının localStorage'ında durur ve yalnızca Google'a gönderilir.
 
 ## Nasıl çalışıyor?
 
@@ -85,7 +85,7 @@ npm run eval          # niyet doğruluğu; GEMINI_API_KEY tanımlıysa Gemini de
 | Tür | Sonuç (24 Aralık 2026) |
 |---|---|
 | Birim | 153/153 |
-| Tarayıcı ve ekran görüntüsü | 69/69 |
+| Tarayıcı ve ekran görüntüsü | 73/73 |
 | Yük ve bağımlılık | 4/4 |
 
 

@@ -6,8 +6,8 @@
   max-height: calc(100dvh - 16px);
   overflow-y: auto;
   padding: 4px;
-  border: 1px solid var(--ink);
-  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-radius: 18px;
   background: var(--surface);
 }
 .menu button {
@@ -17,6 +17,7 @@
   min-height: var(--touch);
   padding: 0 10px;
   border: 0;
+  border-radius: var(--radius);
   background: transparent;
   text-align: left;
   cursor: pointer;
