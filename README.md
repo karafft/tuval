@@ -3,6 +3,7 @@
 Boş bir sayfa. Ne istediğini yazarsın, yapay zekâ bunu bir kutuya çevirir, "Saklayayım mı?" diye sorar. Evet dersen kutu tuvale sabitlenir. Sayfa, konuştukça sana özel bir hâl alır.
 
 - **Canlı:** https://karafft.github.io/tuval/
+- **Demo video (81 sn):** https://youtu.be/xCXg_YmeGT0
 
 | Boş tuval | Dolu tuval |
 |---|---|
