@@ -72,8 +72,6 @@ export function Workspace({ user, onLogout }: { user: User; onLogout: () => void
         case 'history':
         case 'delete':
           return setOpen({ kind: action, id });
-        default:
-          return reshape(id, { action: 'move', targetId: id, direction: action });
       }
     },
     [reshape, focusComposer],

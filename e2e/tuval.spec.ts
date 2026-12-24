@@ -188,7 +188,7 @@ test('silme onayında Vazgeç kutuyu korur, Evet kalıcı olarak siler', async (
   await expect(articles(page)).toHaveCount(0);
 });
 
-test('kutu yalnızca klavyeyle menüden taşınır ve odak menü düğmesine döner', async ({ page }) => {
+test('kutu yalnızca klavyeyle menüden büyütülür ve odak menü düğmesine döner', async ({ page }) => {
   await register(page);
   await create(page, COUNTDOWN);
   const article = articles(page);
@@ -204,25 +204,25 @@ test('kutu yalnızca klavyeyle menüden taşınır ve odak menü düğmesine dö
 
   await page.keyboard.press('Enter');
   await expect(page.getByRole('menuitem', { name: 'İyileştir', exact: true })).toBeFocused();
-  for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowDown');
-  await expect(page.getByRole('menuitem', { name: 'Sağa taşı', exact: true })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('menuitem', { name: 'Büyüt', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
 
   await expect(trigger).toBeFocused();
-  // Yeni konum birkaç kare sonra uygulanır; stableBox hemen çağrılırsa eski konumu okuyabilir.
-  await expect.poll(async () => (await article.boundingBox())!.x).toBeGreaterThan(start.x + 40);
-  const moved = await stableBox(article);
+  // Yeni boyut birkaç kare sonra uygulanır; stableBox hemen çağrılırsa eski boyutu okuyabilir.
+  await expect.poll(async () => (await article.boundingBox())!.width).toBeGreaterThan(start.width + 40);
+  const grown = await stableBox(article);
   await page.reload();
-  await expectSameBox(article, moved);
+  await expectSameBox(article, grown);
 });
 
-test('menüden taşıma Geri al ile eski konuma döner', async ({ page }) => {
+test('cümleyle taşıma Geri al ile eski konuma döner', async ({ page }) => {
   await register(page);
   await create(page, COUNTDOWN);
   const article = articles(page);
   const start = await stableBox(article);
 
-  await chooseFromMenu(page, 'Geri sayım', 'Aşağı taşı');
+  await say(page, 'geri sayımı aşağı taşı');
   await expect.poll(async () => (await article.boundingBox())!.y).toBeGreaterThan(start.y + 20);
   await button(page.getByRole('status'), 'Geri al').click();
 

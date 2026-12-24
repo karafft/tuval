@@ -54,7 +54,7 @@ Ayrıntılar: [docs/kararlar.md](docs/kararlar.md)
 | Z2 Boş tuval | İlk girişte hiç kutu yok. |
 | Z3 Niyetten kutu | Alttaki satır. Destekleyen tarayıcılarda sesle de söylenebilir. |
 | Z4 Onay | Önizleme, "Saklayayım mı?", Evet ya da Hayır. |
-| Z5 Pin, taşı, boyutlandır | Üst şeritten sürükle, köşeden boyutlandır. Menüden, klavyeyle ya da cümleyle de olur. |
+| Z5 Pin, taşı, boyutlandır | Üst şeritten sürükle, köşeden boyutlandır. Cümleyle de olur ("notu sağa taşı"); boyut menüden de değişir. |
 | Z6 Düzenle ve sil | Kutu menüsünde "İyileştir" ve "Sil", ya da doğrudan cümleyle. |
 | Z7 Kalıcılık | Konum, boyut ve içerik localStorage'da. |
 | Z8 Canlı yayın | GitHub Pages. Testler geçmeden yayınlanmaz. |

@@ -67,7 +67,7 @@ Izgara 12 sütun. w 2–12, h 1–8, x 0–(12-w), y ≥ 0. `DEFAULT_SIZE: Recor
 - `create`/`update` → önizleme, "Saklayayım mı?" + "Evet, sakla" / "Hayır". Update önizlemesi kutunun kendi yerinde. Hayır → eski hâl aynen. Önizleme kaydedilmez, yenilemede kaybolur.
 - Önizleme varken yeni cümle: önizleme `ctx.widgets` içinde `onizleme` id'siyle ve selectedId olarak yer alır; cümle onu değiştirebilir (update) ya da yerine yenisi gelir (create).
 - `delete` → "Silinsin mi?" onayı. `move`/`resize` hemen uygulanır, "Geri al" sunulur. Onaylı silmede de "Geri al".
-- Kutu menüsü: İyileştir (söz satırını o kutuya bağlar, "X için" etiketi ve kaldır düğmesi), Büyüt, Küçült, Yukarı/Aşağı/Sola/Sağa taşı, Geçmiş (history cümleleri), Sil. Klavyeyle tamamı kullanılabilir.
+- Kutu menüsü: İyileştir (söz satırını o kutuya bağlar, "X için" etiketi ve kaldır düğmesi), Büyüt, Küçült, Geçmiş (history cümleleri), Sil. Klavyeyle tamamı kullanılabilir. Taşıma menüde yoktur: üst şeritten sürüklenir ya da cümleyle söylenir ("notu sağa taşı"); klavye yolu cümledir.
 - Sürükleme ve köşeden boyutlandırma: react-grid-layout 3, serbest yerleşim (sıkıştırma yok). Yalnızca drag/resize bitiminde kaydet.
 - 720px altında tek sütun, sürükleme kapalı, sıra y,x'e göre; kayıtlı konumlar bozulmaz.
 - Kutu içi etkileşim: todo işaretle/ekle/sil, counter artır/azalt, note düzenle, countdown tarih seç. Bunlar anında kaydedilir.
@@ -99,7 +99,7 @@ CSP `script-src 'self'`: satır içi script yok. Yeni bir dış adres gerekirse 
 - Üst şerit: kullanıcı adı, `button "Çıkış"`, motor düğmesi: adı "Yerel kurallar" ya da "Gemini 3.5 Flash-Lite" içerir; tıklanınca `dialog "Yapay zekâ ayarı"`: etiketi "Gemini API anahtarı" olan parola alanı, `button "Kaydet"`, `button "Anahtarı sil"`, `button "Kapat"`.
 - Tuval: `region "Tuval"`. Her kutu `article`, adı kutunun başlığı, `data-widget-id`, `data-widget-type`. Önizleme `data-preview="true"` taşır ve içinde "Saklayayım mı?", `button "Evet, sakla"`, `button "Hayır"`.
 - Söz satırı: `textbox "Ne istiyorsun?"`, `button "Gönder"`, (varsa) `button "Sesle söyle"`. İşlenirken `button "Vazgeç"`.
-- Kutu: `button "<başlık> menüsü"` → `menu` içinde `menuitem`: İyileştir, Büyüt, Küçült, Yukarı taşı, Aşağı taşı, Sola taşı, Sağa taşı, Geçmiş, Sil. Ok tuşları/Escape çalışır, kapanınca odak düğmeye döner. Sürükleme tutamağı `.kutu-tutamak` (kutunun üst şeridi), boyutlandırma `.react-resizable-handle`.
+- Kutu: `button "<başlık> menüsü"` → `menu` içinde `menuitem`: İyileştir, Büyüt, Küçült, Geçmiş, Sil. Ok tuşları/Escape çalışır, kapanınca odak düğmeye döner. Sürükleme tutamağı `.kutu-tutamak` (kutunun üst şeridi), boyutlandırma `.react-resizable-handle`.
 - İyileştir: söz satırında "<başlık> için" etiketi ve `button "Bağı kaldır"`; odak metin alanına gider.
 - Silme: `alertdialog "Silinsin mi?"` içinde `button "Evet, sil"` ve `button "Vazgeç"`.
 - Bildirim: `role="status"`, geri alınabiliyorsa `button "Geri al"`.
@@ -128,7 +128,7 @@ Sözcükler:
 Davranış:
 - Bağlantı kutusunun gövdesinin tamamı tıklanabilir. Uzun todo listesi: 8 maddeden fazlası `button "Tümünü göster"` ile açılır, işaretlenen madde kaybolmaz.
 - Kaldırılan her şeyin CSS'i, prop'u ve yardımcı kodu da silinir.
-- 720px altında Sola/Sağa taşı menüde gösterilmez; alan hataları role=alert taşır; elle yazılan tarih Enter ya da odak ayrılınca kaydedilir.
+- Alan hataları role=alert taşır; elle yazılan tarih Enter ya da odak ayrılınca kaydedilir.
 - Yapıştırılan anahtar hemen kaydedilir; yazılmış anahtar pencere kapatılırken de kaydedilir.
 
 ## Son arayüz kararları (öncekilerin yerine geçer)

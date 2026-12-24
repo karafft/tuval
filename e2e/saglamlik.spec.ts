@@ -58,7 +58,7 @@ async function moveWithNotice(page: Page) {
   await page.clock.install();
   await register(page);
   await create(page, MOVABLE);
-  await chooseFromMenu(page, 'Not', 'Sağa taşı');
+  await say(page, 'notu sağa taşı');
   await expect(undoButton(page)).toBeVisible();
 }
 
@@ -185,13 +185,13 @@ test('yüksekliği 1 olan grafik kutusunda çizim görünür kalır', async ({ p
   await expect(drawing.locator('rect').last()).toBeVisible();
 });
 
-test('sol kenardaki kutuda "Sola taşı" daha fazla değişemeyeceğini söyler', async ({ page }) => {
+test('sol kenardaki kutu "sola taşı" cümlesinde daha fazla değişemeyeceğini söyler', async ({ page }) => {
   await register(page);
   await create(page, MOVABLE);
   const article = articles(page);
   const before = await stableBox(article);
 
-  await chooseFromMenu(page, 'Not', 'Sola taşı');
+  await say(page, 'notu sola taşı');
 
   await expect(page.getByRole('status')).toContainText('Kutu bu yönde daha fazla değişemez.');
   await expect(undoButton(page)).toHaveCount(0);
@@ -356,21 +356,11 @@ test('ayar penceresinde boş anahtarla Enter alan hatasını role="alert" ile ve
   await expect(dialog.getByRole('alert')).toContainText('Anahtar boş olamaz');
 });
 
-test('390px genişlikte menüde yana taşıma yoktur, 1280px genişlikte dört yön de vardır', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('kutu menüsünde yalnızca İyileştir, Büyüt, Küçült, Geçmiş ve Sil vardır', async ({ page }) => {
   await register(page);
   await create(page, MOVABLE);
-  const item = (name: string) => page.getByRole('menuitem', { name, exact: true });
 
   await button(page, 'Not menüsü').click();
 
-  await expect(item('Yukarı taşı')).toBeVisible();
-  await expect(item('Aşağı taşı')).toBeVisible();
-  await expect(item('Sola taşı')).toHaveCount(0);
-  await expect(item('Sağa taşı')).toHaveCount(0);
-
-  await page.keyboard.press('Escape');
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await button(page, 'Not menüsü').click();
-  for (const name of ['Yukarı taşı', 'Aşağı taşı', 'Sola taşı', 'Sağa taşı']) await expect(item(name)).toBeVisible();
+  await expect(page.getByRole('menuitem')).toHaveText(['İyileştir', 'Büyüt', 'Küçült', 'Geçmiş', 'Sil']);
 });
