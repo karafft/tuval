@@ -7,9 +7,10 @@
   padding: 2px;
   background: var(--surface);
   border-radius: var(--radius-card);
+  transition: box-shadow var(--motion);
 }
-/* Kenarlık iç boşluğun yerini alır; onaylanınca içerik kaymaz. */
-.kutu[data-preview] { padding: 0; border: 2px solid var(--accent); }
+.kutu:hover { box-shadow: var(--shadow); }
+.kutu[data-preview] { box-shadow: var(--shadow-lift); }
 .kutu-tutamak { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; min-height: var(--touch); padding: 0 0 0 16px; flex: none; }
 .kutu-tutamak h2 {
   flex: 1;
@@ -25,7 +26,6 @@
 }
 .kutu-tutamak .button { color: var(--ink-soft); font-size: 1.375rem; }
 .kutu[data-preview] .kutu-tutamak { padding-right: 16px; }
-/* İç boşluk, kaydırılan alanda odak halkasının kırpılmasını önler. */
 .kutu-govde { container-type: size; flex: 1; min-height: 0; overflow: auto; margin: -4px 12px 10px; padding: 4px; }
 .kutu-onay {
   display: flex;
@@ -34,7 +34,9 @@
   justify-content: flex-end;
   gap: 4px;
   flex: none;
-  padding: 4px 4px 4px 16px;
+  /* Kartın iç boşluğunu örter: şerit kenara kadar uzanır. */
+  margin: 0 -2px -2px;
+  padding: 4px 6px 6px 18px;
   background: var(--accent);
   font-size: 0.8125rem;
 }
@@ -44,13 +46,14 @@
 /* Toplu onay, kart onayıyla aynı görünür. */
 .kutu-onay .button-primary,
 .bulk .button-primary { background: var(--ink); color: var(--surface); }
-.kutu-onay :focus-visible { outline-offset: -4px; outline-color: var(--accent); }
-.kutu-onay .button:not(.button-primary):focus-visible { outline-color: var(--ink); }
+.kutu-onay .button-primary:hover,
+.bulk .button-primary:hover { background: var(--ink-hover); }
+.kutu-onay .button-primary:focus-visible { background: var(--surface); color: var(--ink); }
 
 /* Dar kutuda soru kendi satırına geçer, düğmeler alt satırı paylaşır. */
 .kutu { container: card / inline-size; }
 @container card (max-width: 287px) {
-  .kutu-onay { padding-left: 4px; }
+  .kutu-onay { padding-left: 6px; }
   .kutu-onay p { flex-basis: 100%; padding: 4px 4px 0 12px; }
   .kutu-onay .button { flex: 1; }
 }

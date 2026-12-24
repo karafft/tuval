@@ -21,7 +21,9 @@
   min-width: 0;
   min-height: var(--touch);
   padding: 0 8px;
-  border: 1px solid var(--ink-soft);
+  border: 0;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--ground);
+  transition: background-color var(--motion);
 }
+.countdown-pick input:hover, .countdown-pick input:focus { background: var(--field-active); }

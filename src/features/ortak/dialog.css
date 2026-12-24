@@ -11,6 +11,11 @@
 .dialog header .button { margin-right: -12px; font-size: 1.25rem; }
 .dialog h2 { font-size: 1.125rem; overflow-wrap: anywhere; }
 .dialog > p { margin-bottom: 16px; overflow-wrap: anywhere; }
+/* Pencere zemini açık; alan zemin tonuyla ayrılır. */
+.dialog .field input { box-shadow: none; }
+.dialog .field input:not([aria-invalid='true']) { background: var(--ground); }
+.dialog .field input:not([aria-invalid='true']):is(:hover, :focus) { background: var(--field-active); }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .history { display: grid; gap: 12px; max-height: 50vh; overflow-y: auto; }
+.history:focus-visible { border-radius: var(--radius); background: var(--ground); }
 .history li { overflow-wrap: anywhere; }

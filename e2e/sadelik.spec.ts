@@ -159,12 +159,12 @@ test('önizleme açıkken tek dolu birincil düğme "Evet, sakla"dır', async ({
   expect(await background(button(page, 'Evet, sakla'))).not.toBe(TRANSPARENT);
 });
 
-test('önizlemede kenarlık vardır, kaydedilen kutuda yoktur', async ({ page }) => {
+test('önizlemede de kaydedilen kutuda da kenarlık yoktur', async ({ page }) => {
   await register(page);
   await say(page, 'Not al: hocaya yaz');
   const article = articles(page);
   await expect(article).toHaveAttribute('data-preview', 'true');
-  expect(await borderWidths(article)).not.toContain('0px');
+  expect(await borderWidths(article)).toEqual(['0px', '0px', '0px', '0px']);
 
   await button(page, 'Evet, sakla').click();
 

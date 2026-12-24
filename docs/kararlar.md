@@ -81,7 +81,7 @@ Izgara 12 sütun. w 2–12, h 1–8, x 0–(12-w), y ≥ 0. `DEFAULT_SIZE: Recor
 - Vurgunun anlamı var: sarı = henüz kalıcı değil / onay bekliyor ve birincil eylem. Sabitlenen kutu nötrleşir.
 - Köşeler yuvarlak (kutu 24px, alan 14px, düğme tam yuvarlak), gölge yok (yalnızca sürüklenirken bir tane), degrade/parlama/cam yok, emoji yok. İkon: Phosphor regular.
 - Kutular aynı kart şablonu değil: başlık küçük ve sessiz, içerik türüne göre baskın. Menü hover/focus'ta belirir, dokunmatikte hep görünür.
-- Hareket yalnızca transform/opacity, 160–220ms; `prefers-reduced-motion` saygı görür. Dokunma hedefi en az 44px. Odak halkası 2px mürekkep.
+- Hareket yalnızca transform/opacity, 160–220ms; `prefers-reduced-motion` saygı görür. Dokunma hedefi en az 44px. Odak halka değil dolguyla gösterilir ("Kenarlık yok").
 
 ## react-grid-layout 3 notu
 `import ReactGridLayout, { useContainerWidth, noCompactor } from 'react-grid-layout'`; `gridConfig`, `dragConfig: {handle}`, `resizeConfig`, `compactor`. Kütüphanenin CSS'i `width/height/top/left` geçişi tanımlar; bunları kendi CSS'imizde yalnızca `transform` geçişiyle ez, kırmızı placeholder'ı da ez. Çakışmayı kütüphane değil `resolveCollisions` çözer.
@@ -122,7 +122,7 @@ Sözcükler:
 - Saat kutusunda dilim farkı yalnızca fark varsa gösterilir ("3 saat geri").
 - Bağlantıda başlık adresle aynıysa adres ikinci kez yazılmaz.
 Çizgi ve renk:
-- Kutunun kendi kenarlığı kalkar; yüzey rengi ayırır. Önizlemenin sarı kenarlığı kalır (anlamı var). İç içe kenarlık yok: todo maddeleri çizgiyle değil boşlukla ayrılır. Üst şeritteki dikey ayırıcı kalkar.
+- Kutunun kendi kenarlığı kalkar; yüzey rengi ayırır. İç içe kenarlık yok: todo maddeleri çizgiyle değil boşlukla ayrılır. Üst şeritteki dikey ayırıcı kalkar.
 - Görünümde tek dolu birincil düğme: önizleme açıkken "Evet, sakla" doludur, söz satırındaki gönder düğmesi dolgusuz olur. Sayaçtaki Artır, Azalt ile aynı görünür.
 - Çizgi grafikte noktalar karedir; tek nokta da görünür.
 Davranış:
@@ -144,3 +144,10 @@ Davranış:
 - Birden çok komut sırayla uygulanır. En çok bir silme onayı açılır (ilk silme).
 - Sistem talimatı yanıt biçimini her eylem ve tür için kısa JSON örneğiyle de anlatır. API şemayı reddederse (`rejected`, 400) istek bir kez `schema` alanı olmadan (yalnız mimeType) yinelenir; sonuç yine doğrulanır. İkinci ret `rejected` verir. İkisi aynı zaman aşımını ve iptali paylaşır.
 - 520–719px arasında kutular iki sütun, 520px altında tek sütun.
+
+## Kenarlık yok
+
+- Hiçbir öğede kenarlık ya da odak halkası yok; tıklayınca da çıkmaz. Ayrım zemin tonu ve hafif nötr gölgeyle yapılır.
+- Etkileşim: hover'da zemin ya da gölge değişir, basılı düğme `scale(0.96)`, söz satırı odakta yükselir. Boyut ve konum canlandırılmaz.
+- Klavye odağı dolguyla belli olur (düğme mürekkep rengine döner); yüksek kontrast modu için saydam `outline` durur.
+- Önizleme sarı onay şeridi ve gölgeyle ayrılır; hatalı alan ve hata kutusu açık kırmızı zeminlidir.

@@ -6,3 +6,4 @@
 .auth h1 { font-size: 2rem; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 24px; }
 .auth form { display: grid; gap: 16px; }
 .auth-toggle { margin: 12px 0 0 -16px; color: var(--ink-soft); }
+.auth-toggle:hover { color: var(--ink); }

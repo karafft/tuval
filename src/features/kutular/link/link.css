@@ -9,10 +9,12 @@
   color: var(--ink);
   text-decoration: none;
 }
-.link:focus-visible { outline-offset: -4px; }
+.link:focus-visible { border-radius: var(--radius); background: var(--ink); color: var(--surface); }
 .link > span:first-child { display: grid; min-width: 0; }
 .link b, .link small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .link b { font-size: 1.125rem; letter-spacing: -0.01em; line-height: 1.2; }
 .link small { color: var(--ink-soft); }
-.link svg { flex: none; font-size: 1.25rem; }
-.link:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.link:focus-visible small { color: var(--surface); }
+.link svg { flex: none; font-size: 1.25rem; transition: transform var(--motion); }
+.link:hover svg { transform: translate3d(2px, -2px, 0); }
+.link:hover b, .link:focus-visible b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
