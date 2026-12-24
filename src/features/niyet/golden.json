@@ -1,0 +1,15 @@
+{
+  "now": "2026-12-24T12:00",
+  "cases": [
+    { "intent": "Final sınavıma 15 Ocak 2027 saat 09:00 için geri sayım koy", "expected": { "type": "countdown", "target": "2027-01-15T09:00" } },
+    { "intent": "Yılbaşına kaç gün kaldı?", "expected": { "type": "countdown", "target": "2027-01-01T00:00" } },
+    { "intent": "Final sınavıma geri sayım koy", "expected": { "type": "countdown", "target": null } },
+    { "intent": "Bugünkü yapılacaklarım: rapor yaz, ekmek al", "expected": { "type": "todo", "items": [{ "text": "rapor yaz", "done": false }, { "text": "ekmek al", "done": false }] } },
+    { "intent": "İstanbul hava durumu", "expected": { "type": "weather", "city": "İstanbul" } },
+    { "intent": "New York'ta saat kaç?", "expected": { "type": "clock", "timeZone": "America/New_York" } },
+    { "intent": "https://github.com bağlantısını ekle", "expected": { "type": "link", "url": "https://github.com" } },
+    { "intent": "Not al: Hocaya ödev linkini gönder", "expected": { "type": "note", "text": "Hocaya ödev linkini gönder" } },
+    { "intent": "Çalışma saatlerimin grafiği: Pzt 3, Sal 5, Çar 2", "expected": { "type": "chart", "points": [{ "label": "Pzt", "value": 3 }, { "label": "Sal", "value": 5 }, { "label": "Çar", "value": 2 }] } },
+    { "intent": "Su içme sayacı koy, hedef 8 bardak", "expected": { "type": "counter", "goal": 8 } }
+  ]
+}

@@ -1,0 +1,22 @@
+.todo { display: flex; flex-direction: column; height: 100%; }
+.todo ul { flex: 1; min-height: var(--touch); overflow-y: auto; }
+.todo li { display: flex; align-items: center; }
+.todo label { flex: 1; display: flex; align-items: center; gap: 10px; min-height: var(--touch); min-width: 0; cursor: pointer; }
+.todo label span { overflow-wrap: anywhere; font-weight: 500; }
+.todo input[type='checkbox'] { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--ink); }
+.todo input:checked + span { color: var(--ink-soft); text-decoration: line-through; }
+.todo-remove { color: var(--ink-soft); }
+.todo-more { flex: none; align-self: flex-start; margin-left: -16px; }
+@media (hover: hover) {
+  .todo-remove { opacity: 0; }
+  .todo li:hover .todo-remove, .todo-remove:focus-visible { opacity: 1; }
+}
+.todo form input {
+  width: 100%;
+  min-height: var(--touch);
+  border: 0;
+  border-bottom: 1px solid var(--ink-soft);
+  padding: 0;
+  background: transparent;
+}
+.todo form input::placeholder { color: var(--ink-soft); }

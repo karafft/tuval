@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "apps": {
+    ".": {
+      "areas": {
+        "regression": true,
+        "unit": true,
+        "integration": true,
+        "system": true,
+        "api": { "reason": "Uygulamanın kendi sunucusu veya API'si yok; statik sitedir. Tüketilen Gemini API'si entegrasyon testlerindedir.", "source": "vite.config.ts" },
+        "database": { "reason": "Veritabanı yok; kutular tarayıcının localStorage alanında durur ve kurtarma testlerinde sınanır.", "source": "src/features/tuval/storage.ts" },
+        "load": true,
+        "security": true,
+        "session": true,
+        "privacy": true,
+        "dependencies": true,
+        "web-ui": true,
+        "ios": { "reason": "Yerel iOS uygulaması yok; teslim web sitesidir.", "source": "package.json" },
+        "android": { "reason": "Yerel Android uygulaması yok; teslim web sitesidir.", "source": "package.json" },
+        "accessibility": true,
+        "recovery": true,
+        "migration": { "reason": "İlk sürüm; kayıt biçimi v1 ve yükseltilecek eski veri yok.", "source": "src/features/tuval/storage.ts" },
+        "acceptance": true
+      },
+      "load": {
+        "pre-commit": { "min_requests": 300, "min_concurrency": 10, "p95_ms": 200, "min_duration_ms": 100, "max_error_rate": 0 },
+        "final": { "min_requests": 1000, "min_concurrency": 20, "p95_ms": 300, "min_duration_ms": 300, "max_error_rate": 0 }
+      }
+    }
+  }
+}

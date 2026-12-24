@@ -1,0 +1,13 @@
+.chart { display: flex; flex-direction: column; height: 100%; }
+.chart-unit { color: var(--ink-soft); font-size: 0.8125rem; }
+.chart-plot { position: relative; flex: 1; min-height: 0; }
+.chart-plot svg { position: absolute; inset: 0; fill: var(--ink); }
+/* Tek satırlık kutuda birim satırı çizime yer bırakır. */
+@container (max-height: 60px) {
+  .chart-unit { display: none; }
+}
+.chart-axis { stroke: var(--ink); stroke-width: 1; }
+.chart-line { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.chart text { text-anchor: middle; font-variant-numeric: tabular-nums; }
+.chart-value { font-size: 13px; font-weight: 700; }
+.chart-label { font-size: 12px; fill: var(--ink-soft); }

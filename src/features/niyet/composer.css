@@ -1,0 +1,25 @@
+.composer { border: 1px solid var(--ink); border-radius: var(--radius); background: var(--surface); }
+.composer:focus-within { outline: 2px solid var(--ink); outline-offset: 0; }
+.composer-row { display: flex; align-items: center; gap: 4px; padding: 6px; }
+.composer input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+/* Odak halkası çerçevenin tamamında gösterilir. */
+.composer input:focus-visible { outline: none; }
+.composer input::placeholder { color: var(--ink-soft); }
+.composer .button-icon { width: 48px; min-height: 48px; font-size: 1.375rem; }
+.composer .button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
+.composer .button-primary[aria-disabled='true'] { opacity: 1; }
+.composer-bound { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 16px; font-weight: 600; font-size: 0.875rem; }
+.composer-bound span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.composer-error { display: grid; gap: 10px; padding: 12px 16px; border: 1px solid var(--danger); border-radius: var(--radius); background: var(--surface); }
+.composer-error p { color: var(--danger); font-weight: 600; }
+.composer-error div { display: flex; flex-wrap: wrap; gap: 8px; }

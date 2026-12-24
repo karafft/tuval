@@ -1,0 +1,27 @@
+.countdown { display: flex; flex-direction: column; justify-content: safe flex-end; gap: 4px; height: 100%; }
+.countdown-main > span, .countdown-main > strong:not(:has(.digits)) { font-variant-numeric: tabular-nums; }
+.countdown-main { display: flex; align-items: safe flex-end; gap: 12px; flex: 1; }
+.countdown-main strong {
+  font-size: clamp(2rem, min(30cqw, 62cqh), 10rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+}
+.countdown-main span { display: grid; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.25; }
+.countdown-main b { color: var(--ink); font-size: clamp(1rem, 7cqw, 1.75rem); }
+.countdown-done { flex: 1; display: flex; align-items: flex-end; font-size: clamp(1.5rem, 12cqw, 3.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.countdown-date { color: var(--ink-soft); font-size: 0.8125rem; margin-top: 6px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@container (max-height: 90px) {
+  .countdown-date { display: none; }
+}
+.countdown-pick { display: flex; align-items: safe flex-end; height: 100%; }
+.countdown-pick label { display: grid; gap: 4px; width: 100%; font-weight: 600; font-size: 0.875rem; }
+.countdown-pick input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0 8px;
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+}

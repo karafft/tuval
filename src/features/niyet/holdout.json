@@ -1,0 +1,15 @@
+{
+  "now": "2026-12-24T12:00",
+  "cases": [
+    { "intent": "Vizeye 12 gün kaldı, geri sayım ekler misin", "expected": { "type": "countdown", "target": "2027-01-05T00:00" } },
+    { "intent": "3 Mart 2027'deki mezuniyet törenine kaç gün var", "expected": { "type": "countdown", "target": "2027-03-03T00:00" } },
+    { "intent": "Alışveriş listem: süt, yumurta, peynir", "expected": { "type": "todo", "items": [{ "text": "süt", "done": false }, { "text": "yumurta", "done": false }, { "text": "peynir", "done": false }] } },
+    { "intent": "Yarın İzmir'de hava nasıl olacak", "expected": { "type": "weather", "city": "İzmir" } },
+    { "intent": "Tokyo saatini görmek istiyorum", "expected": { "type": "clock", "timeZone": "Asia/Tokyo" } },
+    { "intent": "youtube.com kısayolu olsun", "expected": { "type": "link" } },
+    { "intent": "Şunu unutmayayım: kütüphane kitabını iade et", "expected": { "type": "note" } },
+    { "intent": "Harcamalarımı çizgi grafikle göster: Ocak 1200, Şubat 950, Mart 1430", "expected": { "type": "chart", "kind": "line" } },
+    { "intent": "Kaç sayfa okuduğumu sayayım, hedefim 50 sayfa", "expected": { "type": "counter", "goal": 50 } },
+    { "intent": "Bugün yapmam gerekenleri yazacağım bir yer", "expected": { "type": "todo" } }
+  ]
+}

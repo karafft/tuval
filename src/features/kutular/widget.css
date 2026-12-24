@@ -1,0 +1,71 @@
+.kutu {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+/* Kenarlık iç boşluğun yerini alır; onaylanınca içerik kaymaz. */
+.kutu[data-preview] { padding: 0; border: 2px solid var(--accent); }
+.kutu-tutamak { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; min-height: var(--touch); padding: 0 0 0 16px; flex: none; }
+.kutu-tutamak h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+.kutu-tutamak .button { color: var(--ink-soft); font-size: 1.375rem; }
+.kutu[data-preview] .kutu-tutamak { padding-right: 16px; }
+/* İç boşluk, kaydırılan alanda odak halkasının kırpılmasını önler. */
+.kutu-govde { container-type: size; flex: 1; min-height: 0; overflow: auto; margin: -4px 12px 10px; padding: 4px; }
+.kutu-onay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex: none;
+  padding: 4px 4px 4px 12px;
+  background: var(--accent);
+  font-size: 0.875rem;
+}
+.kutu-onay p { flex: 1; font-weight: 700; white-space: nowrap; }
+.kutu-onay .button { padding: 0 8px; }
+.kutu-onay .button-primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.kutu-onay :focus-visible { outline-offset: -4px; outline-color: var(--accent); }
+.kutu-onay .button:not(.button-primary):focus-visible { outline-color: var(--ink); }
+
+/* Dar kutuda soru kendi satırına geçer, düğmeler alt satırı paylaşır. */
+.kutu { container: card / inline-size; }
+@container card (max-width: 279px) {
+  .kutu-onay { padding-left: 4px; }
+  .kutu-onay p { flex-basis: 100%; padding: 4px 4px 0; }
+  .kutu-onay .button { flex: 1; }
+}
+
+/* Tek satırlık kutu: başlık ile içerik sıkışır. */
+.kutu-link:not([data-preview]) .kutu-tutamak { margin-bottom: -10px; }
+.kutu-link .kutu-govde { margin: 0; padding: 0; }
+
+.kutu-durum { display: flex; flex-direction: column; align-items: flex-start; justify-content: safe flex-end; gap: 8px; height: 100%; overflow: auto; color: var(--ink-soft); font-size: 0.875rem; }
+.skeleton { display: block; border-radius: var(--radius); background: var(--line); animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: 0.4; } }
+
+.progress { flex: none; height: 6px; margin-top: 4px; overflow: hidden; background: var(--line); }
+.progress span { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform var(--motion); }
+
+@media (hover: hover) {
+  .kutu-tutamak .button { opacity: 0; }
+  .kutu:hover .kutu-tutamak .button,
+  .kutu:focus-within .kutu-tutamak .button,
+  .kutu-tutamak .button[aria-expanded='true'] { opacity: 1; }
+}

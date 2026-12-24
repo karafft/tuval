@@ -1,0 +1,131 @@
+import { describe, expect, it, vi } from 'vitest';
+import { interpretWithGemini } from './gemini';
+import { countdown, note, placed } from '../../test/fixtures';
+
+const apiKey = 'AIza-GIZLI-ANAHTAR-123';
+const ctx = { now: new Date('2026-12-24T12:00'), widgets: [placed('kutu-42', countdown('Büt sınavı'))], selectedId: 'kutu-42' };
+const command = { action: 'create', spec: note() };
+
+const reply = (parts: object[], finishReason = 'STOP') =>
+  new Response(JSON.stringify({ candidates: [{ content: { parts }, finishReason }] }), { status: 200 });
+const fetchReturning = (response: Response) => vi.fn<typeof fetch>(async () => response);
+const hangingFetch = () =>
+  vi.fn<typeof fetch>((_url, init) => new Promise<Response>((_resolve, reject) => {
+    const signal = init!.signal!;
+    if (signal.aborted) reject(signal.reason);
+    signal.addEventListener('abort', () => reject(signal.reason));
+  }));
+const call = (fetch: typeof globalThis.fetch, extra: { signal?: AbortSignal; timeoutMs?: number } = {}) =>
+  interpretWithGemini('bir not ekle', ctx, { apiKey, fetch, ...extra });
+const failure = (fetch: typeof globalThis.fetch) =>
+  call(fetch).then(() => { throw new Error('hata bekleniyordu'); }, (error: Error) => error);
+
+async function sentRequest() {
+  const fetch = fetchReturning(reply([{ text: JSON.stringify(command) }]));
+  await call(fetch);
+  const [url, init] = fetch.mock.calls[0]!;
+  return { url: String(url), init: init!, body: JSON.parse(String(init!.body)) };
+}
+
+function allKeys(value: unknown): string[] {
+  if (value === null || typeof value !== 'object') return [];
+  return Object.entries(value).flatMap(([key, child]) => [key, ...allKeys(child)]);
+}
+
+describe('interpretWithGemini: istek', () => {
+  it('anahtarı URL yerine x-goog-api-key başlığında POST eder', async () => {
+    const { url, init } = await sentRequest();
+
+    expect(url).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent');
+    expect(init.method).toBe('POST');
+    expect(new Headers(init.headers).get('x-goog-api-key')).toBe(apiKey);
+    expect(String(init.body)).not.toContain(apiKey);
+  });
+
+  it('deterministik üretim ayarlarını gönderir', async () => {
+    const { body } = await sentRequest();
+
+    expect(body.generationConfig).toMatchObject({
+      temperature: 0,
+      seed: 7,
+      maxOutputTokens: 2048,
+      thinkingConfig: { thinkingLevel: 'MINIMAL' },
+      responseFormat: { text: { mimeType: 'APPLICATION_JSON', schema: expect.any(Object) } },
+    });
+  });
+
+  it('yanıt şemasında const, allOf ve oneOf kullanmaz', async () => {
+    const { body } = await sentRequest();
+
+    const keys = allKeys(body.generationConfig.responseFormat.text.schema);
+    expect(keys).toContain('enum');
+    expect(keys.filter((key) => ['const', 'allOf', 'oneOf'].includes(key))).toEqual([]);
+  });
+
+  it('cümleyi, tarihi ve mevcut kutuları içerikte gönderir', async () => {
+    const { body } = await sentRequest();
+
+    const contents = JSON.stringify(body.contents);
+    for (const part of ['bir not ekle', '2026-12-24', '12:00', 'kutu-42', 'Büt sınavı']) expect(contents).toContain(part);
+    expect(JSON.stringify(body.systemInstruction)).not.toContain('Büt sınavı');
+  });
+});
+
+describe('interpretWithGemini: yanıt', () => {
+  it('thought parçalarını atlayıp metin parçalarını birleştirir', async () => {
+    const json = JSON.stringify(command);
+    const fetch = fetchReturning(reply([{ text: 'düşünüyorum', thought: true }, { text: json.slice(0, 10) }, { text: json.slice(10) }]));
+
+    await expect(call(fetch)).resolves.toEqual(command);
+  });
+
+  it.each([
+    ['aday yok', () => new Response('{}', { status: 200 })],
+    ['boş metin', () => reply([{ text: '' }])],
+    ['bozuk JSON', () => reply([{ text: 'merhaba' }])],
+    ['kesik çıktı', () => reply([{ text: '{"action":"create","spec":{' }], 'MAX_TOKENS')],
+    ['JSON olmayan gövde', () => new Response('<html>', { status: 200 })],
+    ['olmayan kutu', () => reply([{ text: '{"action":"delete","targetId":"yok"}' }])],
+  ])('invalid-output: %s', async (_name, response) => {
+    await expect(call(fetchReturning(response()))).rejects.toMatchObject({ code: 'invalid-output' });
+  });
+});
+
+describe('interpretWithGemini: hatalar', () => {
+  const errorResponse = (status: number, reason = 'X') =>
+    new Response(JSON.stringify({ error: { code: status, message: `hata ${apiKey}`, details: [{ reason }] } }), { status });
+
+  it.each([
+    [400, 'API_KEY_INVALID', 'auth'],
+    [401, 'X', 'auth'],
+    [403, 'X', 'auth'],
+    [429, 'X', 'quota'],
+    [500, 'X', 'server'],
+    [503, 'X', 'server'],
+  ])('HTTP %i (%s) -> %s, anahtarı sızdırmadan', async (status, reason, code) => {
+    const error = await failure(fetchReturning(errorResponse(status, reason)));
+
+    expect(error).toMatchObject({ name: expect.any(String), code, message: expect.stringMatching(/\S/) });
+    expect(`${error.message} ${error.stack} ${String(error.cause)}`).not.toContain(apiKey);
+  });
+
+  it('fetch reddini anahtarı sızdırmadan network hatasına çevirir', async () => {
+    const error = await failure(vi.fn<typeof fetch>(async () => { throw new TypeError(`Failed to fetch ${apiKey}`); }));
+
+    expect(error).toMatchObject({ code: 'network' });
+    expect(`${error.message} ${error.stack} ${String(error.cause)}`).not.toContain(apiKey);
+  });
+
+  it('süre dolunca timeout hatası verir', async () => {
+    await expect(call(hangingFetch(), { timeoutMs: 20 })).rejects.toMatchObject({ code: 'timeout' });
+  });
+
+  it('kullanıcı iptalini AbortError olarak geçirir', async () => {
+    const controller = new AbortController();
+    const pending = call(hangingFetch(), { signal: controller.signal });
+
+    controller.abort();
+
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+  });
+});

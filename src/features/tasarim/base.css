@@ -1,0 +1,76 @@
+:root {
+  --ground: #e4e8ea;
+  --surface: #fafbfb;
+  --ink: #14181a;
+  --ink-soft: #525c61;
+  --line: rgba(20, 24, 26, 0.16);
+  --accent: #f5c400;
+  --danger: #a3211b;
+  --radius: 2px;
+  --touch: 44px;
+  --motion: 180ms;
+  font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--ground);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button:hover { border-color: var(--ink); }
+.button-primary { background: var(--accent); border-color: var(--accent); }
+.button-primary:hover { border-color: var(--ink); }
+.button-quiet { border-color: transparent; }
+.button:disabled, .button[aria-disabled='true'] { opacity: 0.55; cursor: default; }
+.button-icon { width: var(--touch); padding: 0; flex: none; }
+
+.field { display: grid; gap: 4px; }
+.field label { font-weight: 600; font-size: 0.875rem; }
+.field input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 12px;
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.field input[aria-invalid='true'] { border-color: var(--danger); }
+.field-error { color: var(--danger); font-size: 0.875rem; }
+
+.digits { font-variant-numeric: tabular-nums; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

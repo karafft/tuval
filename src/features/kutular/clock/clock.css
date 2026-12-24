@@ -1,0 +1,7 @@
+.clock { display: flex; flex-direction: column; justify-content: safe flex-end; gap: 8px; height: 100%; }
+.clock time { font-size: clamp(2rem, min(33cqw, 62cqh), 9rem); font-weight: 800; line-height: 0.85; letter-spacing: -0.055em; }
+.clock p { display: grid; font-size: 0.8125rem; line-height: 1.35; }
+.clock p span { color: var(--ink-soft); }
+@container (max-height: 90px) {
+  .clock p span { display: none; }
+}

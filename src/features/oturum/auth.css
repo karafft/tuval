@@ -1,0 +1,8 @@
+.auth {
+  width: min(100% - 32px, 360px);
+  margin: 0 auto;
+  padding: max(48px, 16vh) 0 48px;
+}
+.auth h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -0.045em; margin-bottom: 32px; }
+.auth form { display: grid; gap: 16px; }
+.auth-toggle { margin: 12px 0 0 -16px; color: var(--ink-soft); }
