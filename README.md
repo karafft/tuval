@@ -85,7 +85,7 @@ npm run eval          # niyet doğruluğu; GEMINI_API_KEY tanımlıysa Gemini de
 | Tür | Sonuç (24 Aralık 2026) |
 |---|---|
 | Birim | 153/153 |
-| Tarayıcı ve ekran görüntüsü | 65/65 |
+| Tarayıcı ve ekran görüntüsü | 69/69 |
 | Yük ve bağımlılık | 4/4 |
 
 

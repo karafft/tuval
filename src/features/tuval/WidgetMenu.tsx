@@ -4,6 +4,7 @@ import {
 } from '@phosphor-icons/react';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { useMediaQuery } from '../ortak/useMediaQuery';
 import './menu.css';
 
 export type MenuAction = 'refine' | 'bigger' | 'smaller' | 'up' | 'down' | 'left' | 'right' | 'history' | 'delete';
@@ -31,6 +32,9 @@ function Menu({ anchor, label, onSelect, onClose }: {
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
+  // Dar ekranda kutular tek sütundadır; yana taşımanın karşılığı yoktur.
+  const narrow = useMediaQuery('(max-width: 719px)');
+  const shown = narrow ? ITEMS.filter(([action]) => action !== 'left' && action !== 'right') : ITEMS;
 
   const items = () => [...ref.current!.querySelectorAll<HTMLElement>('[role="menuitem"]')];
 
@@ -87,7 +91,7 @@ function Menu({ anchor, label, onSelect, onClose }: {
       style={position ?? { left: 0, top: 0, visibility: 'hidden' }}
       onKeyDown={keyDown}
     >
-      {ITEMS.map(([action, text, ItemIcon]) => (
+      {shown.map(([action, text, ItemIcon]) => (
         <button key={action} type="button" role="menuitem" tabIndex={-1} onClick={() => onSelect(action)}>
           <ItemIcon aria-hidden />
           {text}

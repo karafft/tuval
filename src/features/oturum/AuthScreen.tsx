@@ -93,7 +93,7 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (user: User) => void })
           onBlur={() => values[field] && setErrors((old) => ({ ...old, [field]: fieldError(field, values[field], mode) }))}
         />
         {error && (
-          <p className="field-error" id={`${id}-error`}>
+          <p className="field-error" id={`${id}-error`} role="alert">
             {error}
           </p>
         )}

@@ -7,14 +7,19 @@ import './countdown.css';
 
 const DAY = 86_400_000;
 const TYPING_PAUSE_MS = 900;
+const EDIT_KEY = /^(\d|ArrowUp|ArrowDown|Backspace|Delete)$/;
 const targetFormat = new Intl.DateTimeFormat('tr-TR', {
   day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',
 });
 
-/** Elle yazarken ara değerler oluşur; alan, yazma durunca ya da odak ayrılınca kaydedilir. */
+/**
+ * Elle yazarken ara değerler oluşur; alan Enter ya da odak ayrılınca kaydedilir.
+ * Klavyesiz değişim (takvim seçicisi) kısa bir duraklamadan sonra kaydedilir.
+ */
 function TargetField({ onPick }: { onPick: (value: string) => void }) {
   const [value, setValue] = useState('');
   const timer = useRef<number>(undefined);
+  const typed = useRef(false);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   function commit(next: string) {
@@ -34,10 +39,16 @@ function TargetField({ onPick }: { onPick: (value: string) => void }) {
             const next = event.target.value;
             setValue(next);
             window.clearTimeout(timer.current);
-            timer.current = window.setTimeout(() => commit(next), TYPING_PAUSE_MS);
+            if (!typed.current) timer.current = window.setTimeout(() => commit(next), TYPING_PAUSE_MS);
           }}
           onBlur={() => commit(value)}
-          onKeyDown={(event) => event.key === 'Enter' && commit(value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') return commit(value);
+            // Alt+ok seçiciyi açar; elle düzenleme sayılmaz.
+            if (event.altKey || !EDIT_KEY.test(event.key)) return;
+            typed.current = true;
+            window.clearTimeout(timer.current);
+          }}
         />
       </label>
     </div>

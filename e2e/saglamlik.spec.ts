@@ -1,4 +1,4 @@
-import type { Page, Route } from '@playwright/test';
+import type { Locator, Page, Route } from '@playwright/test';
 import {
   articles, button, chooseFromMenu, composer, create, currentUserId, expect, register, say, stableBox, test,
 } from './helpers';
@@ -293,4 +293,84 @@ test('güncelleme beklerken hedef kutu silinirse yanıt sayfayı çökertmez', a
   await expect(articles(page)).toHaveCount(0);
   await expect(composer(page)).toBeEditable();
   expect(errors).toEqual([]);
+});
+
+/**
+ * datetime-local'a klavyeyle 15.01.2027 09:30 yazar. Test Chromium'unun alan sırası ay, gün, yıl, saat,
+ * dakika, ÖÖ/ÖS'tür ve değer tüm haneler dolunca oluşur. ÖÖ önce seçilip dakikaya dönülür; böylece
+ * ilk dakika hanesinden sonra alanda geçerli ama yarım bir değer (09:03) durur.
+ */
+async function typeTarget(page: Page, field: Locator, atHalfMinute?: () => Promise<void>) {
+  await field.focus();
+  await page.keyboard.type('01152027');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.type('09');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('a');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('3');
+  await expect(field).toHaveValue('2027-01-15T09:03');
+  await atHalfMinute?.();
+  await page.keyboard.press('0');
+  await expect(field).toHaveValue('2027-01-15T09:30');
+}
+
+test('elle yazılan tarih duraklamada kaydedilmez, Enter ya da odak ayrılınca kaydedilir', async ({ page }) => {
+  const countdown = (title: string) => ({ type: 'countdown', title, target: null, showProgress: false });
+  await page.clock.install();
+  await seed(page, [box(countdown('Sınav'), 4, 2), { ...box(countdown('Teslim'), 4, 2), id: 'kutu-teslim', x: 4 }]);
+  const exam = page.getByRole('article', { name: 'Sınav' });
+  const due = page.getByRole('article', { name: 'Teslim' });
+  const examField = exam.getByLabel('Tarih ve saat');
+  const dueField = due.getByLabel('Tarih ve saat');
+
+  await typeTarget(page, examField, async () => {
+    await page.clock.runFor(5_000);
+    await expect(examField).toBeVisible();
+  });
+  await examField.press('Enter');
+  await typeTarget(page, dueField);
+  await composer(page).focus();
+
+  await expect(exam).toContainText(/15 Ocak 2027.*09:30/);
+  await expect(due).toContainText(/15 Ocak 2027.*09:30/);
+});
+
+test('girişte Enter ile hatalı gönderimde alan hatası role="alert" taşır', async ({ page }) => {
+  await page.goto('/');
+  const username = page.getByRole('textbox', { name: 'Kullanıcı adı' });
+  await expect(username).toBeFocused();
+
+  await username.press('Enter');
+
+  await expect(page.getByRole('alert').filter({ hasText: 'Kullanıcı adını yaz.' })).toBeVisible();
+});
+
+test('ayar penceresinde boş anahtarla Enter alan hatasını role="alert" ile verir', async ({ page }) => {
+  await register(page);
+  await button(page, 'Yapay zekâ kapalı').click();
+  const dialog = page.getByRole('dialog', { name: 'Yapay zekâ' });
+
+  await dialog.getByLabel('Gemini API anahtarı').press('Enter');
+
+  await expect(dialog.getByRole('alert')).toContainText('Anahtar boş olamaz');
+});
+
+test('390px genişlikte menüde yana taşıma yoktur, 1280px genişlikte dört yön de vardır', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await register(page);
+  await create(page, MOVABLE);
+  const item = (name: string) => page.getByRole('menuitem', { name, exact: true });
+
+  await button(page, 'Not menüsü').click();
+
+  await expect(item('Yukarı taşı')).toBeVisible();
+  await expect(item('Aşağı taşı')).toBeVisible();
+  await expect(item('Sola taşı')).toHaveCount(0);
+  await expect(item('Sağa taşı')).toHaveCount(0);
+
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await button(page, 'Not menüsü').click();
+  for (const name of ['Yukarı taşı', 'Aşağı taşı', 'Sola taşı', 'Sağa taşı']) await expect(item(name)).toBeVisible();
 });

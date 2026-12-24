@@ -128,3 +128,4 @@ Sözcükler:
 Davranış:
 - Bağlantı kutusunun gövdesinin tamamı tıklanabilir. Uzun todo listesi: 8 maddeden fazlası `button "Tümünü göster"` ile açılır, işaretlenen madde kaybolmaz.
 - Kaldırılan her şeyin CSS'i, prop'u ve yardımcı kodu da silinir.
+- 720px altında Sola/Sağa taşı menüde gösterilmez; alan hataları role=alert taşır; elle yazılan tarih Enter ya da odak ayrılınca kaydedilir.

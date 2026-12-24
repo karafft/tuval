@@ -107,7 +107,7 @@ export function AiSettings({ userId }: { userId: string }) {
                 <KeyTooltip />
               </div>
               {error && (
-                <p className="field-error" id="api-key-error">
+                <p className="field-error" id="api-key-error" role="alert">
                   {error}
                 </p>
               )}
