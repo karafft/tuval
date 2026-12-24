@@ -19,7 +19,7 @@
   text-overflow: ellipsis;
   color: var(--ink-soft);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0;
   line-height: 1.5;
 }
@@ -38,10 +38,10 @@
   background: var(--accent);
   font-size: 0.8125rem;
 }
-.kutu-onay p { flex: 1; font-weight: 700; white-space: nowrap; }
+.kutu-onay p { flex: 1; font-weight: 500; white-space: nowrap; }
 .kutu-onay .button { padding: 0 8px; }
 .kutu-onay .button-primary { padding: 0 14px; }
-.kutu-onay .button-primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.kutu-onay .button-primary { background: var(--ink); color: var(--surface); }
 .kutu-onay :focus-visible { outline-offset: -4px; outline-color: var(--accent); }
 .kutu-onay .button:not(.button-primary):focus-visible { outline-color: var(--ink); }
 

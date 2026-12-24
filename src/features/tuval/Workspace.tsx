@@ -203,11 +203,6 @@ export function Workspace({ user, onLogout }: { user: User; onLogout: () => void
               ))}
             </ol>
           )}
-          <div className="dialog-actions">
-            <button type="button" className="button" data-autofocus onClick={() => setOpen(null)}>
-              Kapat
-            </button>
-          </div>
         </Dialog>
       )}
     </div>

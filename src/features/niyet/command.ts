@@ -18,14 +18,15 @@ export const commandSchema = z.discriminatedUnion('action', [
 
 export type Command = z.infer<typeof commandSchema>;
 
-export type IntentErrorCode = 'auth' | 'quota' | 'timeout' | 'network' | 'server' | 'invalid-output' | 'ambiguous';
+export type IntentErrorCode = 'auth' | 'quota' | 'timeout' | 'network' | 'server' | 'rejected' | 'invalid-output' | 'ambiguous';
 
 const ERROR_MESSAGES: Record<IntentErrorCode, string> = {
   auth: 'Gemini anahtarı kabul edilmedi. Anahtarını kontrol et.',
   quota: 'Gemini kullanım sınırına ulaşıldı. Biraz bekleyip tekrar dene.',
   timeout: 'Gemini zamanında yanıt vermedi.',
   network: 'Gemini\'ye ulaşılamadı. İnternet bağlantını kontrol et.',
-  server: 'Gemini isteği şu anda işleyemiyor.',
+  server: 'Gemini şu anda yoğun. Biraz sonra tekrar dene.',
+  rejected: 'Gemini bu isteği kabul etmedi.',
   'invalid-output': 'Gelen yanıt anlaşılamadı. Cümleni biraz daha açık yazıp tekrar dene.',
   ambiguous: 'Birden fazla kutu uyuyor. Kutunun adını yaz ya da menüsünden "İyileştir"i seç.',
 };

@@ -40,7 +40,7 @@ test('arayüzden kaydedilen anahtar başlıkta gider, URL içinde geçmez ve yan
   await page.getByRole('button', { name: 'Yapay zekâ kapalı', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Yapay zekâ', exact: true });
   await dialog.getByLabel('Gemini API anahtarı').fill(KEY);
-  await button(dialog, 'Anahtarı kaydet').click();
+  await button(dialog, 'Kaydet').click();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Yapay zekâ açık', exact: true })).toBeVisible();
 

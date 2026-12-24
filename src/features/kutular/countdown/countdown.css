@@ -3,19 +3,19 @@
 .countdown-main { display: flex; align-items: safe flex-end; gap: 12px; flex: 1; }
 .countdown-main strong {
   font-size: var(--number);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.035em;
 }
 .countdown-main span { display: grid; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.25; }
 .countdown-main b { color: var(--ink); font-size: 1rem; }
-.countdown-done { flex: 1; display: flex; align-items: flex-end; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.countdown-done { flex: 1; display: flex; align-items: flex-end; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
 .countdown-date { color: var(--ink-soft); font-size: 0.8125rem; margin-top: 6px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @container (max-height: 90px) {
   .countdown-date { display: none; }
 }
 .countdown-pick { display: flex; align-items: safe flex-end; height: 100%; }
-.countdown-pick label { display: grid; gap: 4px; width: 100%; font-weight: 600; font-size: 0.875rem; }
+.countdown-pick label { display: grid; gap: 4px; width: 100%; font-weight: 500; font-size: 0.875rem; }
 .countdown-pick input {
   width: 100%;
   min-width: 0;

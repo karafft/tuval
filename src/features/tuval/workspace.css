@@ -1,7 +1,6 @@
 .topbar { display: flex; align-items: center; gap: 8px; width: min(100%, 1264px); margin: 0 auto; padding: 8px 24px; }
-.topbar h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.035em; }
+.topbar h1 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.035em; }
 .topbar > p { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: 12px; color: var(--ink-soft); }
-.topbar > .button { font-weight: 500; }
 
 /* Odakla kaydırılan öğe sabit söz satırının altında kalmasın. */
 :root:has(.dock) { scroll-padding-bottom: 200px; }
@@ -24,7 +23,7 @@
 .toast p { min-height: var(--touch); display: flex; align-items: center; padding-right: 12px; }
 .toast :focus-visible { outline-color: var(--surface); outline-offset: -4px; }
 .toast .button { color: var(--surface); }
-.save-error { border-radius: var(--radius); padding: 12px 16px; border: 1px solid var(--danger); background: var(--surface); color: var(--danger); font-weight: 600; }
+.save-error { border-radius: var(--radius); padding: 12px 16px; border: 1px solid var(--danger); background: var(--surface); color: var(--danger); font-weight: 500; }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
 
 @media (max-width: 719px) {

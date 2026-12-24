@@ -1,3 +1,4 @@
+import { X } from '@phosphor-icons/react';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import './dialog.css';
 
@@ -32,7 +33,14 @@ export function Dialog({ title, onClose, role = 'dialog', children }: DialogProp
       }}
       onClose={() => !ref.current?.open && onClose()}
     >
-      <h2 id={titleId}>{title}</h2>
+      <header>
+        <h2 id={titleId}>{title}</h2>
+        {role === 'dialog' && (
+          <button type="button" className="button button-quiet button-icon" aria-label="Kapat" onClick={onClose}>
+            <X aria-hidden />
+          </button>
+        )}
+      </header>
       {children}
     </dialog>
   );

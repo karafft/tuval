@@ -7,7 +7,9 @@
   color: var(--ink);
 }
 .dialog::backdrop { background: rgba(20, 24, 26, 0.32); }
-.dialog h2 { font-size: 1.25rem; margin-bottom: 12px; overflow-wrap: anywhere; }
+.dialog header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: var(--touch); margin-bottom: 8px; }
+.dialog header .button { margin-right: -12px; font-size: 1.25rem; }
+.dialog h2 { font-size: 1.125rem; overflow-wrap: anywhere; }
 .dialog > p { margin-bottom: 16px; overflow-wrap: anywhere; }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .history { display: grid; gap: 12px; max-height: 50vh; overflow-y: auto; }

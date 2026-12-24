@@ -50,7 +50,7 @@ test('anahtar yokken ayar penceresi paragrafsızdır, silme düğmesi yerine üc
   const dialog = await openSettings(page, 'Yapay zekâ kapalı');
 
   await expect(dialog.locator('p:visible')).toHaveCount(0);
-  await expect(button(dialog, 'Anahtarı kaydet')).toBeVisible();
+  await expect(button(dialog, 'Kaydet')).toBeVisible();
   await expect(button(dialog, 'Anahtarı sil')).toHaveCount(0);
   const link = dialog.getByRole('link', { name: 'Ücretsiz anahtar al' });
   await expect(link).toHaveAttribute('href', 'https://aistudio.google.com/apikey');

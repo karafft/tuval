@@ -5,6 +5,7 @@
   --ink-soft: #525c61;
   --line: rgba(20, 24, 26, 0.16);
   --accent: #f5c400;
+  --accent-hover: #e3b500;
   --danger: #a3211b;
   --radius: 14px;
   --radius-card: 24px;
@@ -26,7 +27,8 @@
 body { margin: 0; min-width: 320px; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; }
+b, strong { font-weight: 500; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
 button, input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
@@ -37,22 +39,22 @@ button, input, textarea { font: inherit; color: inherit; }
   gap: 6px;
   min-height: var(--touch);
   padding: 0 16px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--radius-full);
-  background: transparent;
-  font-weight: 600;
+  background: var(--ground);
+  font-weight: 400;
   white-space: nowrap;
   cursor: pointer;
 }
-.button:hover { border-color: var(--ink); }
-.button-primary { background: var(--accent); border-color: var(--accent); }
-.button-primary:hover { border-color: var(--ink); }
-.button-quiet { border-color: transparent; }
+.button:hover { background: var(--line); }
+.button-primary { background: var(--accent); }
+.button-primary:hover { background: var(--accent-hover); }
+.button-quiet { background: transparent; }
 .button:disabled, .button[aria-disabled='true'] { opacity: 0.55; cursor: default; }
 .button-icon { width: var(--touch); padding: 0; flex: none; }
 
 .field { display: grid; gap: 4px; }
-.field label { font-weight: 600; font-size: 0.875rem; }
+.field label { font-weight: 500; font-size: 0.875rem; }
 .field input {
   width: 100%;
   min-height: var(--touch);

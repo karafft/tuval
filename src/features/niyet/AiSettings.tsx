@@ -1,4 +1,4 @@
-import { Info, SlidersHorizontal } from '@phosphor-icons/react';
+import { Info, SlidersHorizontal, Trash } from '@phosphor-icons/react';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Dialog } from '../ortak/Dialog';
@@ -121,14 +121,19 @@ export function AiSettings({ userId }: { userId: string }) {
                   aria-invalid={error ? true : undefined}
                   aria-describedby={error ? 'api-key-error' : undefined}
                   onPaste={(event) => {
-                  const key = event.clipboardData.getData('text').trim();
-                  if (!isKey(key)) return;
-                  event.preventDefault();
-                  if (store(key)) close();
-                }}
-                onChange={(event) => setDraft(event.target.value)}
+                    const key = event.clipboardData.getData('text').trim();
+                    if (!isKey(key)) return;
+                    event.preventDefault();
+                    if (store(key)) close();
+                  }}
+                  onChange={(event) => setDraft(event.target.value)}
                 />
                 <KeyTooltip />
+                {hasKey && (
+                  <button type="button" className="button button-quiet button-icon" aria-label="Anahtarı sil" onClick={remove}>
+                    <Trash aria-hidden />
+                  </button>
+                )}
               </div>
               {error && (
                 <p className="field-error" id="api-key-error" role="alert">
@@ -142,16 +147,8 @@ export function AiSettings({ userId }: { userId: string }) {
               </a>
             )}
             <div className="dialog-actions">
-              <button type="button" className="button button-quiet" onClick={dismiss}>
-                Kapat
-              </button>
-              {hasKey && (
-                <button type="button" className="button" onClick={remove}>
-                  Anahtarı sil
-                </button>
-              )}
               <button type="submit" className="button button-primary">
-                Anahtarı kaydet
+                Kaydet
               </button>
             </div>
           </form>

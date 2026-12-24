@@ -9,5 +9,5 @@
 .chart-axis { stroke: var(--ink); stroke-width: 1; }
 .chart-line { fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .chart text { text-anchor: middle; font-variant-numeric: tabular-nums; }
-.chart-value { font-size: 13px; font-weight: 700; }
+.chart-value { font-size: 13px; font-weight: 500; }
 .chart-label { font-size: 12px; fill: var(--ink-soft); }

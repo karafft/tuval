@@ -130,3 +130,7 @@ Davranış:
 - Kaldırılan her şeyin CSS'i, prop'u ve yardımcı kodu da silinir.
 - 720px altında Sola/Sağa taşı menüde gösterilmez; alan hataları role=alert taşır; elle yazılan tarih Enter ya da odak ayrılınca kaydedilir.
 - Yapıştırılan anahtar hemen kaydedilir; yazılmış anahtar pencere kapatılırken de kaydedilir.
+
+## Son arayüz kararları (öncekilerin yerine geçer)
+- Düğmelerde kenarlık yok, yazılar ince (400, vurgu 500). Pencereler sağ üstteki X ile kapanır, anahtar çöp kutusu simgesiyle silinir, düğme yalnızca "Kaydet" yazar.
+- Gemini şemasında sınır değeri yok: gerçek API "too many states" hatasıyla reddetti. Sınırları `validateCommand` denetler. 5xx dışındaki retler `rejected` koduyla ayrı mesaj verir.

@@ -43,7 +43,7 @@ test.describe('gizlilik', () => {
     const engine = page.getByRole('button', { name: /^Yapay zekâ (açık|kapalı)$/ });
     await engine.click();
     await page.getByLabel('Gemini API anahtarı', { exact: true }).fill('sentetik-anahtar');
-    await button(page, 'Anahtarı kaydet').click();
+    await button(page, 'Kaydet').click();
     await expect(engine).toHaveText('Yapay zekâ açık');
     await button(page, 'Çıkış').click();
 

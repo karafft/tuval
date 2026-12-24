@@ -2,7 +2,7 @@
 .todo ul { flex: 1; min-height: var(--touch); overflow-y: auto; }
 .todo li { display: flex; align-items: center; }
 .todo label { flex: 1; display: flex; align-items: center; gap: 10px; min-height: var(--touch); min-width: 0; cursor: pointer; }
-.todo label span { overflow-wrap: anywhere; font-weight: 500; }
+.todo label span { overflow-wrap: anywhere; }
 .todo input[type='checkbox'] { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--ink); }
 .todo input:checked + span { color: var(--ink-soft); text-decoration: line-through; }
 .todo-remove { color: var(--ink-soft); }

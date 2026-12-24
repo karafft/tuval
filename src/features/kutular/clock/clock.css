@@ -1,5 +1,5 @@
 .clock { display: flex; flex-direction: column; justify-content: safe flex-end; gap: 8px; height: 100%; }
-.clock time { font-size: var(--number); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.clock time { font-size: var(--number); font-weight: 500; line-height: 1; letter-spacing: -0.035em; }
 .clock p { display: grid; font-size: 0.8125rem; line-height: 1.35; }
 .clock p span { color: var(--ink-soft); }
 @container (max-height: 90px) {

@@ -62,6 +62,14 @@ describe('interpretWithGemini: istek', () => {
     expect(keys.filter((key) => ['const', 'allOf', 'oneOf'].includes(key))).toEqual([]);
   });
 
+  // Gerçek API bu sınırlarla "too many states" deyip 400 döndü; sınırları validateCommand denetler.
+  it('yanıt şemasına sınır değerleri koymaz', async () => {
+    const { body } = await sentRequest();
+
+    const limits = ['minimum', 'maximum', 'minItems', 'maxItems', 'additionalProperties'];
+    expect(allKeys(body.generationConfig.responseFormat.text.schema).filter((key) => limits.includes(key))).toEqual([]);
+  });
+
   it('cümleyi, tarihi ve mevcut kutuları içerikte gönderir', async () => {
     const { body } = await sentRequest();
 
@@ -97,6 +105,8 @@ describe('interpretWithGemini: hatalar', () => {
 
   it.each([
     [400, 'API_KEY_INVALID', 'auth'],
+    [400, 'X', 'rejected'],
+    [404, 'X', 'rejected'],
     [401, 'X', 'auth'],
     [403, 'X', 'auth'],
     [429, 'X', 'quota'],

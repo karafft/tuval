@@ -3,6 +3,6 @@
 .counter p { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 8px; min-width: 0; }
 /* clip: sıkı satır aralığında harf taşması gereksiz kaydırma çubuğu çıkarmasın. */
 .counter output { display: flex; overflow-y: clip; }
-.counter strong { font-size: var(--number); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.counter strong { font-size: var(--number); font-weight: 500; line-height: 1; letter-spacing: -0.035em; }
 .counter p span { color: var(--ink-soft); font-size: 0.875rem; line-height: 1.2; }
 .counter-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
