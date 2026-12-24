@@ -22,6 +22,9 @@
 .canvas .react-grid-item:has([data-preview]) > .react-resizable-handle { display: none; }
 
 .stack { display: grid; gap: 12px; }
+@media (min-width: 520px) {
+  .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 /* Kaydırınca söz satırının altında kalmasın. */
 .canvas .kutu, .canvas .pending { scroll-margin: 16px 0; }
 .stack-item { height: calc(var(--rows) * 96px + (var(--rows) - 1) * 16px); }

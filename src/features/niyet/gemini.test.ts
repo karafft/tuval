@@ -8,7 +8,16 @@ const command = { action: 'create', spec: note() };
 
 const reply = (parts: object[], finishReason = 'STOP') =>
   new Response(JSON.stringify({ candidates: [{ content: { parts }, finishReason }] }), { status: 200 });
-const fetchReturning = (response: Response) => vi.fn<typeof fetch>(async () => response);
+// Gövde bir kez okunabilir; yinelenen istek de okuyabilsin diye her çağrıda kopya döner.
+const fetchReturning = (response: Response) => vi.fn<typeof fetch>(async () => response.clone());
+const fetchSequence = (...responses: (() => Response)[]) => {
+  let index = 0;
+  return vi.fn<typeof fetch>(async () => responses[Math.min(index++, responses.length - 1)]!());
+};
+const answer = (value: unknown) => () => reply([{ text: JSON.stringify(value) }]);
+const refusal = (status: number, reason = 'X') => () =>
+  new Response(JSON.stringify({ error: { code: status, details: [{ reason }] } }), { status });
+const sentBody = (fetch: ReturnType<typeof fetchSequence>, index: number) => JSON.parse(String(fetch.mock.calls[index]![1]!.body));
 const hangingFetch = () =>
   vi.fn<typeof fetch>((_url, init) => new Promise<Response>((_resolve, reject) => {
     const signal = init!.signal!;
@@ -84,7 +93,7 @@ describe('interpretWithGemini: yanıt', () => {
     const json = JSON.stringify(command);
     const fetch = fetchReturning(reply([{ text: 'düşünüyorum', thought: true }, { text: json.slice(0, 10) }, { text: json.slice(10) }]));
 
-    await expect(call(fetch)).resolves.toEqual(command);
+    await expect(call(fetch)).resolves.toEqual([command]);
   });
 
   it.each([
@@ -133,6 +142,95 @@ describe('interpretWithGemini: hatalar', () => {
   it('kullanıcı iptalini AbortError olarak geçirir', async () => {
     const controller = new AbortController();
     const pending = call(hangingFetch(), { signal: controller.signal });
+
+    controller.abort();
+
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+  });
+});
+
+describe('interpretWithGemini: birden çok komut', () => {
+  const second = { action: 'create', spec: countdown('Yılbaşı', '2027-01-01T00:00') };
+
+  it('yanıt şeması commands dizisi ister', async () => {
+    const { body } = await sentRequest();
+
+    expect(body.generationConfig.responseFormat.text.schema).toMatchObject({
+      type: 'object',
+      properties: { commands: { type: 'array' } },
+      required: ['commands'],
+    });
+  });
+
+  it.each([
+    ['iki komut', [command, second]],
+    ['sekiz komut', Array.from({ length: 8 }, () => command)],
+  ])('commands dizisindeki komutları sırasıyla döndürür: %s', async (_name, commands) => {
+    await expect(call(fetchSequence(answer({ commands })))).resolves.toEqual(commands);
+  });
+
+  it.each([
+    ['biri bozuk', [command, { action: 'create', spec: { type: 'note' } }]],
+    ['biri olmayan kutuyu hedefliyor', [command, { action: 'delete', targetId: 'yok' }]],
+    ['boş dizi', []],
+    ['sekizden fazla', Array.from({ length: 9 }, () => command)],
+  ])('invalid-output: %s', async (_name, commands) => {
+    await expect(call(fetchSequence(answer({ commands })))).rejects.toMatchObject({ code: 'invalid-output' });
+  });
+});
+
+describe('interpretWithGemini: şema reddi', () => {
+  it('400 sonrası isteği şemasız yineler ve sonucu döndürür', async () => {
+    const fetch = fetchSequence(refusal(400), answer({ commands: [command] }));
+
+    await expect(call(fetch)).resolves.toEqual([command]);
+
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(sentBody(fetch, 0).generationConfig.responseFormat.text).toHaveProperty('schema');
+    expect(sentBody(fetch, 1).generationConfig.responseFormat.text).toEqual({ mimeType: 'APPLICATION_JSON' });
+    expect(sentBody(fetch, 1).contents).toEqual(sentBody(fetch, 0).contents);
+  });
+
+  it('şemasız yanıtı da doğrular', async () => {
+    const fetch = fetchSequence(refusal(400), answer({ commands: [{ action: 'create', spec: { type: 'note' } }] }));
+
+    await expect(call(fetch)).rejects.toMatchObject({ code: 'invalid-output' });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('iki 400 sonrası rejected verir ve üçüncü istek atmaz', async () => {
+    const fetch = fetchSequence(refusal(400), refusal(400), answer({ commands: [command] }));
+
+    await expect(call(fetch)).rejects.toMatchObject({ code: 'rejected' });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('API_KEY_INVALID yanıtında yinelemez', async () => {
+    const fetch = fetchSequence(refusal(400, 'API_KEY_INVALID'), answer({ commands: [command] }));
+
+    await expect(call(fetch)).rejects.toMatchObject({ code: 'auth' });
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  const refusedThenHanging = () => {
+    const hanging = hangingFetch();
+    let calls = 0;
+    return vi.fn<typeof fetch>(async (url, init) => (++calls === 1 ? refusal(400)() : hanging(url, init)));
+  };
+
+  it('yinelenen istek aynı zaman aşımına tabidir', async () => {
+    const fetch = refusedThenHanging();
+
+    await expect(call(fetch, { timeoutMs: 20 })).rejects.toMatchObject({ code: 'timeout' });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('yinelenen istek de iptal edilebilir', async () => {
+    const controller = new AbortController();
+    const fetch = refusedThenHanging();
+    const pending = call(fetch, { signal: controller.signal });
+    pending.catch(() => {}); // Beklenti aşağıda; erken ret sahipsiz kalmasın.
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
 
     controller.abort();
 

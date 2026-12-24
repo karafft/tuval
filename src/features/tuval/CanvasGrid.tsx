@@ -16,18 +16,21 @@ const FREE = { ...noCompactor, allowOverlap: true };
 
 interface Props extends CardHandlers {
   widgets: PlacedWidget[];
-  previewId: string | null;
+  previewIds: ReadonlySet<string>;
   loading: boolean;
   onCancel: () => void;
   onPlace: (id: string, rect: Pick<PlacedWidget, 'x' | 'y' | 'w' | 'h'>) => void;
 }
 
-/** Onay şeridi tek satıra sığmaz; önizleme ekranda en az iki satır kaplar. */
-function displayLayout(widgets: PlacedWidget[], previewId: string | null): PlacedWidget[] {
-  const preview = widgets.find((widget) => widget.id === previewId);
-  if (!preview || preview.h > 1) return widgets;
-  return resolveCollisions(widgets.map((widget) => (widget === preview ? { ...widget, h: 2 } : widget)), preview.id);
+/** Onay şeridi tek satıra sığmaz; önizlemeler ekranda en az iki satır kaplar, ötekiler yol verir. */
+function displayLayout(widgets: PlacedWidget[], previewIds: ReadonlySet<string>): PlacedWidget[] {
+  if (previewIds.size === 0) return widgets;
+  const tall = widgets.map((widget) => (previewIds.has(widget.id) && widget.h < 2 ? { ...widget, h: 2 } : widget));
+  const [top] = tall.filter((widget) => previewIds.has(widget.id)).sort(byPosition);
+  return resolveCollisions(tall, top!.id, previewIds);
 }
+
+const byPosition = (a: PlacedWidget, b: PlacedWidget) => a.y - b.y || a.x - b.x;
 
 function Pending({ onCancel }: { onCancel: () => void }) {
   const ref = useRevealed<HTMLDivElement>(true);
@@ -43,12 +46,12 @@ function Pending({ onCancel }: { onCancel: () => void }) {
   );
 }
 
-export function CanvasGrid({ widgets, previewId, loading, onCancel, onPlace, ...handlers }: Props) {
+export function CanvasGrid({ widgets, previewIds, loading, onCancel, onPlace, ...handlers }: Props) {
   const narrow = useMediaQuery('(max-width: 719px)');
   const { width, containerRef, mounted } = useContainerWidth({ measureBeforeMount: true });
-  const shown = displayLayout(widgets, previewId);
+  const shown = displayLayout(widgets, previewIds);
 
-  const card = (widget: PlacedWidget) => <WidgetCard widget={widget} preview={widget.id === previewId} {...handlers} />;
+  const card = (widget: PlacedWidget) => <WidgetCard widget={widget} preview={previewIds.has(widget.id)} {...handlers} />;
 
   const pendingSize = DEFAULT_SIZE.note;
   const pendingItem = { i: PENDING_KEY, ...findFreeSlot(shown, pendingSize), ...pendingSize, static: true };
@@ -56,7 +59,7 @@ export function CanvasGrid({ widgets, previewId, loading, onCancel, onPlace, ...
   const stacked = () => (
     <div className="stack">
       {[...shown]
-        .sort((a, b) => a.y - b.y || a.x - b.x)
+        .sort(byPosition)
         .map((widget) => (
           <div key={widget.id} className="stack-item" style={{ '--rows': widget.h } as CSSProperties}>
             {card(widget)}

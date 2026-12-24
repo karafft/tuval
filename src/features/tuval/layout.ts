@@ -32,9 +32,17 @@ export function findFreeSlot(widgets: readonly PlacedWidget[], size: { w: number
   return { x: 0, y: bottom };
 }
 
-export function resolveCollisions(widgets: readonly PlacedWidget[], movedId: string): PlacedWidget[] {
+/** `movedId` yerinde kalır. Ötekiler yukarıdan aşağı yerleşir; `first` içindekiler öncelikli olanlardır. */
+export function resolveCollisions(
+  widgets: readonly PlacedWidget[],
+  movedId: string,
+  first: ReadonlySet<string> = new Set(),
+): PlacedWidget[] {
   const settled = widgets.filter((widget) => widget.id === movedId);
-  const others = widgets.filter((widget) => widget.id !== movedId).sort((a, b) => a.y - b.y || a.x - b.x);
+  const rank = (widget: PlacedWidget) => (first.has(widget.id) ? 0 : 1);
+  const others = widgets
+    .filter((widget) => widget.id !== movedId)
+    .sort((a, b) => rank(a) - rank(b) || a.y - b.y || a.x - b.x);
 
   for (const widget of others) {
     let candidate = widget;

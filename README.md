@@ -13,6 +13,7 @@ Boş bir sayfa. Ne istediğini yazarsın, yapay zekâ bunu bir kutuya çevirir, 
 1. Canlı linkte bir kullanıcı adı ve parola belirle. E-posta istenmez.
 2. Alttaki satıra yaz: `Final sınavıma 15 Ocak 2027 saat 09:00 için geri sayım koy`
 3. Kutuyu sakla, sonra şunları dene: `geri sayıma ilerleme çubuğu ekle`, `İstanbul hava durumu`, `Bugünkü yapılacaklarım: rapor yaz, ekmek al`, `geri sayımı büyüt`
+4. Tek cümlede birkaç kutu da isteyebilirsin: `İstanbul hava durumu ve yılbaşına geri sayım`
 
 **Anahtarsız da çalışır.** Üst şeritteki düğme durumu gösterir:
 
@@ -84,8 +85,8 @@ npm run eval          # niyet doğruluğu; GEMINI_API_KEY tanımlıysa Gemini de
 
 | Tür | Sonuç (24 Aralık 2026) |
 |---|---|
-| Birim | 156/156 |
-| Tarayıcı ve ekran görüntüsü | 73/73 |
+| Birim | 183/183 |
+| Tarayıcı ve ekran görüntüsü | 82/82 |
 | Yük ve bağımlılık | 4/4 |
 
 

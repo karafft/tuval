@@ -1,5 +1,5 @@
 import { ArrowCounterClockwise, SignOut } from '@phosphor-icons/react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { WidgetSpec } from '../kutular/schema';
 import { AiSettings } from '../niyet/AiSettings';
 import { Composer } from '../niyet/Composer';
@@ -23,9 +23,11 @@ export function Workspace({ user, onLogout }: { user: User; onLogout: () => void
   const [open, setOpen] = useState<Open>(null);
   const input = useRef<HTMLInputElement>(null);
 
-  const widgets = visibleWidgets(state);
+  const widgets = useMemo(() => visibleWidgets(state), [state]);
+  const previewIds = useMemo(() => new Set(state.previews.map(previewId)), [state.previews]);
   const bound = widgets.find((widget) => widget.id === boundId) ?? null;
-  const pendingPreview = widgets.find((widget) => widget.id === previewId(state.preview));
+  const lastPreview = state.previews.at(-1);
+  const lastPending = lastPreview && widgets.find((widget) => widget.id === previewId(lastPreview));
   const dialogTarget = open ? (state.widgets.find((widget) => widget.id === open.id) ?? null) : null;
 
   const focusComposer = useCallback(() => input.current?.focus({ preventScroll: true }), []);
@@ -50,9 +52,11 @@ export function Workspace({ user, onLogout }: { user: User; onLogout: () => void
   const announcement =
     intent.state.status === 'loading'
       ? 'Kutu hazırlanıyor'
-      : pendingPreview
-        ? `${pendingPreview.spec.title} önizlemesi hazır. Saklayayım mı?`
-        : '';
+      : previewIds.size > 1
+        ? `${previewIds.size} kutu hazır. Saklayayım mı?`
+        : lastPending
+          ? `${lastPending.spec.title} önizlemesi hazır. Saklayayım mı?`
+          : '';
 
   // Kart bileşenleri memo'lu; tutacaklar kimliğini korur.
   const { reshape, setSpec, accept, reject } = canvas;
@@ -75,14 +79,20 @@ export function Workspace({ user, onLogout }: { user: User; onLogout: () => void
     [reshape, focusComposer],
   );
   const onChange = useCallback((id: string, spec: WidgetSpec) => setSpec(id, spec), [setSpec]);
-  const onAccept = useCallback(() => {
-    accept();
-    focusComposer();
-  }, [accept, focusComposer]);
-  const onReject = useCallback(() => {
-    reject();
-    focusComposer();
-  }, [reject, focusComposer]);
+  const onAccept = useCallback(
+    (id: string) => {
+      accept(id);
+      focusComposer();
+    },
+    [accept, focusComposer],
+  );
+  const onReject = useCallback(
+    (id: string) => {
+      reject(id);
+      focusComposer();
+    },
+    [reject, focusComposer],
+  );
 
   return (
     <div className="workspace">
@@ -104,7 +114,7 @@ export function Workspace({ user, onLogout }: { user: User; onLogout: () => void
       <main>
         <CanvasGrid
           widgets={widgets}
-          previewId={previewId(state.preview)}
+          previewIds={previewIds}
           loading={intent.state.status === 'loading'}
           onCancel={() => {
             intent.cancel();
@@ -153,6 +163,30 @@ export function Workspace({ user, onLogout }: { user: User; onLogout: () => void
             Değişiklik kaydedilemedi. Tarayıcının depolama alanı dolu ya da kapalı.
           </p>
         )}
+        {previewIds.size > 1 && (
+          <div className="bulk">
+            <button
+              type="button"
+              className="button button-quiet"
+              onClick={() => {
+                canvas.rejectAll();
+                focusComposer();
+              }}
+            >
+              Hiçbirini saklama
+            </button>
+            <button
+              type="button"
+              className="button button-primary"
+              onClick={() => {
+                canvas.acceptAll();
+                focusComposer();
+              }}
+            >
+              Hepsini sakla
+            </button>
+          </div>
+        )}
         <Composer
           inputRef={input}
           value={sentence}
@@ -165,7 +199,7 @@ export function Workspace({ user, onLogout }: { user: User; onLogout: () => void
             focusComposer();
           }}
           empty={widgets.length === 0}
-          previewing={pendingPreview !== undefined}
+          previewing={previewIds.size > 0}
           onSpeechFailure={canvas.announce}
         />
       </div>

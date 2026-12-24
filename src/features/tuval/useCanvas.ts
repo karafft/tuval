@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { WidgetSpec } from '../kutular/schema';
-import type { Command } from '../niyet/command';
+import type { PlacedWidget, WidgetSpec } from '../kutular/schema';
 import * as canvas from './canvasState';
 import { loadCanvas, saveCanvas } from './storage';
 
@@ -14,7 +13,7 @@ function load(userId: string): canvas.CanvasState {
   const { widgets, dropped } = loadCanvas(userId);
   return {
     widgets,
-    preview: null,
+    previews: [],
     notice: dropped > 0 ? canvas.notice('Kayıtlı kutuların bir kısmı okunamadı.') : null,
   };
 }
@@ -48,13 +47,15 @@ export function useCanvas(userId: string) {
     const run = (step: (current: canvas.CanvasState) => canvas.CanvasState) => commit(step(latest.current));
     return {
       snapshot: () => latest.current,
-      apply(command: Exclude<Command, { action: 'unsupported' }>, sentence: string, sent: canvas.SentContext) {
-        const { state: next, outcome } = canvas.applyCommand(latest.current, command, sentence, sent);
+      apply(commands: canvas.CanvasCommand[], sentence: string, sent: PlacedWidget[]) {
+        const { state: next, outcome } = canvas.applyCommands(latest.current, commands, sentence, sent);
         commit(next);
         return outcome;
       },
-      accept: () => run(canvas.acceptPreview),
-      reject: () => run(canvas.rejectPreview),
+      accept: (id: string) => run((current) => canvas.acceptPreview(current, id)),
+      reject: (id: string) => run((current) => canvas.rejectPreview(current, id)),
+      acceptAll: () => run(canvas.acceptAll),
+      rejectAll: () => run(canvas.rejectAll),
       remove: (id: string) => run((current) => canvas.removeWidget(current, id)),
       setSpec: (id: string, spec: WidgetSpec) => run((current) => canvas.setSpec(current, id, spec)),
       reshape: (id: string, change: Parameters<typeof canvas.reshape>[2]) =>
@@ -71,11 +72,12 @@ export function useCanvas(userId: string) {
   useEffect(() => {
     const sync = (event: StorageEvent) => {
       if (event.key !== `tuval:kutular:${userId}`) return;
-      const next = { ...latest.current, widgets: loadCanvas(userId).widgets, notice: null };
-      if (next.preview?.kind === 'update' && !next.widgets.some((w) => w.id === canvas.previewId(next.preview))) {
-        next.preview = null;
-      }
-      show(next);
+      const { widgets } = loadCanvas(userId);
+      // Silinen kutunun bekleyen değişikliği de düşer.
+      const previews = latest.current.previews.filter(
+        (preview) => preview.kind === 'create' || widgets.some((widget) => widget.id === preview.id),
+      );
+      show(canvas.makeRoom({ widgets, previews, notice: null }));
     };
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);

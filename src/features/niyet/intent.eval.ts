@@ -43,8 +43,8 @@ for (const [name, set] of sets) {
     expect(await evaluate(`Yerel kurallar / ${name}`, set.now, set.cases, run)).toBe(10);
   });
   test.skipIf(!apiKey)(`gemini / ${name}`, async () => {
-    const run: Interpreter = (intent, now) =>
-      interpretWithGemini(intent, { now, widgets: [], selectedId: null }, { apiKey: apiKey ?? '' });
+    const run: Interpreter = async (intent, now) =>
+      (await interpretWithGemini(intent, { now, widgets: [], selectedId: null }, { apiKey: apiKey ?? '' }))[0]!;
     expect(await evaluate(`Gemini / ${name}`, set.now, set.cases, run)).toBe(10);
   });
 }

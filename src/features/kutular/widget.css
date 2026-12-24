@@ -41,7 +41,9 @@
 .kutu-onay p { flex: 1; font-weight: 500; white-space: nowrap; }
 .kutu-onay .button { padding: 0 8px; }
 .kutu-onay .button-primary { padding: 0 14px; }
-.kutu-onay .button-primary { background: var(--ink); color: var(--surface); }
+/* Toplu onay, kart onayıyla aynı görünür. */
+.kutu-onay .button-primary,
+.bulk .button-primary { background: var(--ink); color: var(--surface); }
 .kutu-onay :focus-visible { outline-offset: -4px; outline-color: var(--accent); }
 .kutu-onay .button:not(.button-primary):focus-visible { outline-color: var(--ink); }
 

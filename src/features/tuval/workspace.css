@@ -17,6 +17,7 @@
   pointer-events: none;
 }
 .dock > * { pointer-events: auto; min-width: 0; }
+.bulk { justify-self: center; display: flex; gap: 4px; padding: 2px; border-radius: var(--radius-full); background: var(--surface); }
 .toast { justify-self: center; }
 .toast:empty { position: absolute; }
 .toast > div { display: flex; align-items: center; gap: 12px; padding: 2px 4px 2px 16px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); animation: rise var(--motion) ease-out; }

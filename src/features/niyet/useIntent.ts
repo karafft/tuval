@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { PREVIEW_ID, previewId, visibleWidgets, type Outcome } from '../tuval/canvasState';
+import { previewId, visibleWidgets, type CanvasCommand, type Outcome } from '../tuval/canvasState';
 import type { Canvas } from '../tuval/useCanvas';
 import { IntentError, type Command } from './command';
 import type { EditContext } from './edit';
 import { interpretWithGemini } from './gemini';
-import { interpretWithRules } from './rules';
+import { interpretAllWithRules } from './rules';
 
 export type IntentState =
   | { status: 'idle' }
@@ -18,18 +18,14 @@ interface Options {
   onDone: (sentence: string, outcome: Extract<Outcome, { ok: true }>) => void;
 }
 
-/** Niyet bağlamı: onay bekleyen kutu "onizleme" adıyla görünür ve seçili sayılır. */
-function contextFor(canvas: Canvas, boundId: string | null) {
+/** Niyet bağlamı: bekleyen kutular da görünür; seçim yoksa son önizleme seçili sayılır. */
+function contextFor(canvas: Canvas, boundId: string | null): EditContext {
   const state = canvas.snapshot();
-  const pendingId = previewId(state.preview);
-  const alias = (id: string | null) => (id !== null && id === pendingId ? PREVIEW_ID : id);
-  const ctx: EditContext = {
-    now: new Date(),
-    widgets: visibleWidgets(state).map((widget) => ({ ...widget, id: alias(widget.id)! })),
-    selectedId: alias(boundId ?? pendingId),
-  };
-  return { ctx, pendingId };
+  const last = state.previews.at(-1);
+  return { now: new Date(), widgets: visibleWidgets(state), selectedId: boundId ?? (last ? previewId(last) : null) };
 }
+
+const isCanvasCommand = (command: Command): command is CanvasCommand => command.action !== 'unsupported';
 
 export function useIntent({ canvas, getKey, boundId, onDone }: Options) {
   const [state, setState] = useState<IntentState>({ status: 'idle' });
@@ -45,17 +41,19 @@ export function useIntent({ canvas, getKey, boundId, onDone }: Options) {
 
   async function submit(sentence: string, { localOnly = false } = {}) {
     if (inflight.current || !sentence.trim()) return;
-    const { ctx, pendingId } = contextFor(canvas, boundId);
+    const ctx = contextFor(canvas, boundId);
     const apiKey = localOnly ? null : getKey();
     const fail = (message: string, retry = false) => setState({ status: 'error', message, retry, sentence });
 
-    const finish = (command: Command) => {
-      if (command.action === 'unsupported') return fail(command.message);
-      const targetId = 'targetId' in command ? command.targetId : null;
-      const targetSpec = ctx.widgets.find((widget) => widget.id === targetId)?.spec;
-      const outcome = canvas.apply(command, sentence, { pendingId, targetSpec });
+    const finish = (commands: Command[]) => {
+      const actions = commands.filter(isCanvasCommand);
+      const refusal = commands.find((command) => command.action === 'unsupported');
+      if (actions.length === 0) return fail(refusal!.message);
+      const outcome = canvas.apply(actions, sentence, ctx.widgets);
       if (!outcome.ok) return fail(outcome.message);
-      setState({ status: 'idle' });
+      // Bir kısmı yapılabildiyse kalanı söylenir.
+      if (refusal) fail(refusal.message);
+      else setState({ status: 'idle' });
       onDone(sentence, outcome);
     };
     const report = (error: unknown) => {
@@ -65,7 +63,7 @@ export function useIntent({ canvas, getKey, boundId, onDone }: Options) {
 
     if (apiKey === null) {
       try {
-        finish(interpretWithRules(sentence, ctx));
+        finish(interpretAllWithRules(sentence, ctx));
       } catch (error) {
         report(error);
       }
@@ -78,10 +76,10 @@ export function useIntent({ canvas, getKey, boundId, onDone }: Options) {
     // İptal edilen ya da yerini yenisine bırakan isteğin yanıtı yok sayılır.
     const stale = () => inflight.current !== controller;
     try {
-      const command = await interpretWithGemini(sentence, ctx, { apiKey, signal: controller.signal });
+      const commands = await interpretWithGemini(sentence, ctx, { apiKey, signal: controller.signal });
       if (stale()) return;
       inflight.current = null;
-      finish(command);
+      finish(commands);
     } catch (error) {
       if (stale()) return;
       inflight.current = null;

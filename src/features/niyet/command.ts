@@ -54,3 +54,12 @@ export function validateCommand(raw: unknown, widgets: PlacedWidget[]): Command 
   }
   return command;
 }
+
+export const MAX_COMMANDS = 8;
+const commandList = z.strictObject({ commands: z.array(z.unknown()).min(1).max(MAX_COMMANDS) });
+
+/** `{ commands: [...] }` ya da tek çıplak komut. Biri bozuksa hepsi reddedilir. */
+export function validateCommands(raw: unknown, widgets: PlacedWidget[]): Command[] {
+  const list = commandList.safeParse(raw);
+  return (list.success ? list.data.commands : [raw]).map((command) => validateCommand(command, widgets));
+}

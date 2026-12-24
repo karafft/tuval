@@ -9,8 +9,8 @@ import '../kutular/widget.css';
 export interface CardHandlers {
   onMenu: (id: string, action: MenuAction) => void;
   onChange: (id: string, spec: WidgetSpec) => void;
-  onAccept: () => void;
-  onReject: () => void;
+  onAccept: (id: string) => void;
+  onReject: (id: string) => void;
 }
 
 interface Props extends CardHandlers {
@@ -44,10 +44,10 @@ export const WidgetCard = memo(function WidgetCard({ widget, preview, onMenu, on
       {preview && (
         <footer className="kutu-onay">
           <p>Saklayayım mı?</p>
-          <button type="button" className="button button-quiet" onClick={onReject}>
+          <button type="button" className="button button-quiet" onClick={() => onReject(id)}>
             Hayır
           </button>
-          <button type="button" className="button button-primary" onClick={onAccept}>
+          <button type="button" className="button button-primary" onClick={() => onAccept(id)}>
             Evet, sakla
           </button>
         </footer>

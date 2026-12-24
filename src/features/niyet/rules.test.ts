@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { interpretWithRules } from './rules';
+import { interpretAllWithRules, interpretWithRules } from './rules';
 import type { PlacedWidget } from '../kutular/schema';
 import { countdown, note, placed, todo } from '../../test/fixtures';
 
@@ -109,5 +109,40 @@ describe('interpretWithRules: var olan kutu', () => {
     const widgets = [placed('a', countdown('Final')), placed('b', countdown('Tatil'))];
 
     expect(() => run('geri sayımı sil', widgets)).toThrow(expect.objectContaining({ code: 'ambiguous' }));
+  });
+});
+
+describe('interpretAllWithRules', () => {
+  const ctx = { now, widgets: [], selectedId: null };
+
+  it.each([
+    ['İstanbul hava durumu ve yılbaşına geri sayım', ['weather', 'countdown']],
+    ["Ankara'da hava, Tokyo'da saat kaç", ['weather', 'clock']],
+    ["Ankara'da hava; liste: süt", ['weather', 'todo']],
+    ["Ankara'da hava bir de saat ekle", ['weather', 'clock']],
+    ["saat ekle, Ankara'da hava ve 15 Ocak için geri sayım", ['clock', 'weather', 'countdown']],
+  ])('her parça kutu veriyorsa hepsini sırasıyla oluşturur: %s', (text, types) => {
+    const commands = interpretAllWithRules(text, ctx);
+
+    expect(commands.map((entry) => (entry.action === 'create' ? entry.spec.type : entry.action))).toEqual(types);
+  });
+
+  it.each([
+    'liste: süt, ekmek',
+    'Pzt 3, Sal 5 grafiği',
+    'Not al: a ve b',
+    "Not al: şemsiye, Ankara'da hava",
+    "liste: süt, Ankara'da hava",
+    "Ankara'da hava ve asdfgh",
+    'asdfgh, qwerty',
+    "Ankara'da hava",
+  ])('bölünemeyen cümleyi tek komut olarak yorumlar: %s', (text) => {
+    expect(interpretAllWithRules(text, ctx)).toEqual([interpretWithRules(text, ctx)]);
+  });
+
+  it('düzenleme cümlesini bölmeden var olan kutuya uygular', () => {
+    const withCountdown = { ...ctx, widgets: [placed('c', countdown())] };
+
+    expect(interpretAllWithRules('geri sayımı sil', withCountdown)).toEqual([{ action: 'delete', targetId: 'c' }]);
   });
 });

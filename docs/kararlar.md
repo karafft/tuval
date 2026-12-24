@@ -134,3 +134,13 @@ Davranış:
 ## Son arayüz kararları (öncekilerin yerine geçer)
 - Düğmelerde kenarlık yok, yazılar ince (400, vurgu 500). Pencereler sağ üstteki X ile kapanır, anahtar çöp kutusu simgesiyle silinir, düğme yalnızca "Kaydet" yazar.
 - Gemini şemasında sınır değeri yok: gerçek API "too many states" hatasıyla reddetti. Sınırları `validateCommand` denetler. 5xx dışındaki retler `rejected` koduyla ayrı mesaj verir.
+
+## Birden çok kutu (tek önizleme kuralının yerine geçer)
+- `CanvasState.preview` yerine `previews: Preview[]`. Yeni `create` öncekileri silmez, yanlarına eklenir; yer `findFreeSlot` ile kayıtlı kutular ve bekleyen önizlemeler birlikte hesaplanarak bulunur. Aynı kutuya ikinci `update` aynı önizlemede birleşir.
+- Her önizlemenin kendi "Evet, sakla" / "Hayır" düğmesi var ve yalnızca kendisini etkiler. İki ya da daha çok önizleme varken söz satırının üstünde `button "Hepsini sakla"` ve `button "Hiçbirini saklama"` çıkar.
+- "onizleme" takma adı kalkar; önizleme bağlamda kendi kimliğiyle yer alır. Seçili kutu: kullanıcının bağladığı, yoksa son önizleme. Yeni bir kutu isteği seçimden etkilenmez (create kalır).
+- Bir cümleden birden çok eylem çıkabilir. `interpretWithGemini(...)`: `Promise<Command[]>` (1–8). Yanıt şeması `{ commands: Command[] }`; tek çıplak komut da kabul edilir. Her komut `validateCommand`'dan geçer; biri bozuksa hepsi `invalid-output`.
+- `interpretAllWithRules(text, ctx): Command[]` (rules.ts): cümle " ve ", ",", ";", " bir de " ile bölününce her parça tek başına `create` veriyorsa hepsi; değilse `[interpretWithRules(text, ctx)]`. "liste: süt, ekmek", "Pzt 3, Sal 5", "Not al: a ve b" bölünmez.
+- Birden çok komut sırayla uygulanır. En çok bir silme onayı açılır (ilk silme).
+- Sistem talimatı yanıt biçimini her eylem ve tür için kısa JSON örneğiyle de anlatır. API şemayı reddederse (`rejected`, 400) istek bir kez `schema` alanı olmadan (yalnız mimeType) yinelenir; sonuç yine doğrulanır. İkinci ret `rejected` verir. İkisi aynı zaman aşımını ve iptali paylaşır.
+- 520–719px arasında kutular iki sütun, 520px altında tek sütun.
